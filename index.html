@@ -32,7 +32,7 @@
       /* 1 design pixel: the layout is drawn on a 1440 x 1024 frame and scales with the window width */
       --u: calc(100vw / 1440);
       /* sizes and positions fitted to the Canva design */
-      --title-size: 237.3; --title-top: 10.5; --title-track: 0; --title-nudge: -5.3;
+      --title-size: 253.4; --title-top: 2.2; --title-track-em: -0.045em; --title-nudge: -11.1;
       --tag-size: 83.8; --tag-lh: 88.6; --tag-top: 283.8;
       --apply-size: 59.6; --apply-lh: 90.3;
       --about-size: 46.3; --about-top: 701.6; --ul-offset: 2.7;
@@ -71,7 +71,7 @@
       top: calc(var(--title-top, 0) * var(--u));
       font-weight: 700;
       font-size: calc(var(--title-size) * var(--u));
-      letter-spacing: calc(var(--title-track, 0) * var(--u));
+      letter-spacing: var(--title-track-em, 0);
       /* letter-spacing also trails the last letter; nudge so the word stays centered */
       transform: translateX(calc(var(--title-nudge, 0) * var(--u)));
     }
