@@ -6,7 +6,7 @@ It is a single `index.html` with no build step.
 
 ## Fonts
 
-The page uses **Alan Sans** from Google Fonts in Light (300), Regular (400) and Medium (500). The font files are in `fonts-alan/` and are free to use and share under the SIL Open Font License (see `fonts-alan/OFL.txt`). They're hosted with the site, so the page looks the same on every computer.
+The page uses **Google Sans** from Google Fonts: Bold (700) for the title, Medium (500) for Apply, and Regular (400) for the tagline and About. The font files are in `fonts-gsans/` and are free to use and share under the SIL Open Font License (see `fonts-gsans/OFL.txt`). They're hosted with the site, so the page looks the same on every computer.
 
 ## Links to fill in
 

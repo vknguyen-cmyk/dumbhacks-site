@@ -6,23 +6,23 @@
   <title>DumbHacks</title>
   <meta name="description" content="DumbHacks: 36 hours of building stupid things no one needs. Ho Chi Minh City.">
   <style>
-    /* Alan Sans (Google Fonts, SIL Open Font License), self-hosted so it renders the same everywhere */
+    /* Google Sans (Google Fonts, SIL Open Font License), self-hosted so it renders the same everywhere */
     @font-face {
-      font-family: "Alan Sans";
-      src: url("fonts-alan/alan-sans-latin-300-normal.woff2") format("woff2");
-      font-weight: 300;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Alan Sans";
-      src: url("fonts-alan/alan-sans-latin-400-normal.woff2") format("woff2");
+      font-family: "Google Sans";
+      src: url("fonts-gsans/google-sans-latin-400-normal.woff2") format("woff2");
       font-weight: 400;
       font-display: swap;
     }
     @font-face {
-      font-family: "Alan Sans";
-      src: url("fonts-alan/alan-sans-latin-500-normal.woff2") format("woff2");
+      font-family: "Google Sans";
+      src: url("fonts-gsans/google-sans-latin-500-normal.woff2") format("woff2");
       font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Google Sans";
+      src: url("fonts-gsans/google-sans-latin-700-normal.woff2") format("woff2");
+      font-weight: 700;
       font-display: swap;
     }
 
@@ -32,10 +32,10 @@
       /* 1 design pixel: the layout is drawn on a 1440 x 1024 frame and scales with the window width */
       --u: calc(100vw / 1440);
       /* sizes and positions fitted to the Canva design */
-      --title-size: 250.5; --title-top: -0.4; --title-track: 0; --title-nudge: -5.8;
-      --tag-size: 82.5; --tag-lh: 88.6; --tag-top: 281.9;
-      --apply-size: 59.8; --apply-lh: 87.6;
-      --about-size: 47.3; --about-top: 701; --ul-offset: 2.7;
+      --title-size: 237.3; --title-top: 10.5; --title-track: 0; --title-nudge: -5.3;
+      --tag-size: 83.8; --tag-lh: 88.6; --tag-top: 283.8;
+      --apply-size: 59.6; --apply-lh: 90.3;
+      --about-size: 46.3; --about-top: 701.6; --ul-offset: 2.7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,7 +44,7 @@
       min-height: 100%;
       background: var(--orange);
       color: var(--ink);
-      font-family: "Alan Sans", system-ui, sans-serif;
+      font-family: "Google Sans", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       font-kerning: normal;
@@ -69,7 +69,7 @@
 
     h1 {
       top: calc(var(--title-top, 0) * var(--u));
-      font-weight: 400;
+      font-weight: 700;
       font-size: calc(var(--title-size) * var(--u));
       letter-spacing: calc(var(--title-track, 0) * var(--u));
       /* letter-spacing also trails the last letter; nudge so the word stays centered */
@@ -78,7 +78,7 @@
 
     .tagline {
       top: calc(var(--tag-top, 0) * var(--u));
-      font-weight: 300;
+      font-weight: 400;
       font-size: calc(var(--tag-size) * var(--u));
       line-height: calc(var(--tag-lh) * var(--u));
     }
@@ -107,7 +107,7 @@
 
     .about {
       color: var(--ink);
-      font-weight: 300;
+      font-weight: 400;
       font-size: calc(var(--about-size) * var(--u));
       text-decoration: underline;
       text-decoration-thickness: calc(3.2 * var(--u));
