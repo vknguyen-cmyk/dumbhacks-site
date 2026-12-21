@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DumbHacks</title>
+  <meta name="description" content="DumbHacks: 36 hours of building stupid things no one needs. Ho Chi Minh City.">
+  <style>
+    @font-face {
+      font-family: "Caslon Ionic";
+      src: url("fonts/CaslonIonic-Light-Trial.otf") format("opentype");
+      font-weight: 300;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Caslon Ionic";
+      src: url("fonts/CaslonIonic-Regular-Trial.otf") format("opentype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Caslon Ionic";
+      src: url("fonts/CaslonIonic-Medium-Trial.otf") format("opentype");
+      font-weight: 500;
+      font-display: swap;
+    }
+
+    :root {
+      --orange: #E46645;
+      --ink: #202020;
+      /* 1 design pixel: the layout is drawn on a 1440 x 1024 frame and scales with the window width */
+      --u: calc(100vw / 1440);
+      /* fine-tuning measured against the Canva design */
+      --title-top: 32;
+      --title-track: -6.8;
+      --title-nudge: -3.7;
+      --tag-top: 287.2;
+      --apply-lh: 95;
+      --about-top: 707.5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--orange);
+      color: var(--ink);
+      font-family: "Caslon Ionic", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+
+    .frame {
+      position: relative;
+      width: 100vw;
+      height: calc(1024 * var(--u));
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .frame > * {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    h1 {
+      top: calc(var(--title-top, 0) * var(--u));
+      font-weight: 400;
+      font-size: calc(219.5 * var(--u));
+      letter-spacing: calc(var(--title-track, 0) * var(--u));
+      /* letter-spacing also trails the last letter; nudge so the word stays centered */
+      transform: translateX(calc(var(--title-nudge, 0) * var(--u)));
+    }
+
+    .tagline {
+      top: calc(var(--tag-top, 0) * var(--u));
+      font-weight: 300;
+      font-size: calc(72 * var(--u));
+      line-height: calc(88.6 * var(--u));
+    }
+
+    .apply-wrap { top: calc(532 * var(--u)); }
+
+    .apply {
+      display: inline-block;
+      width: calc(220 * var(--u));
+      height: calc(103 * var(--u));
+      border: calc(5.2 * var(--u)) solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: calc(49.4 * var(--u));
+      line-height: calc(var(--apply-lh, 92) * var(--u));
+      transition: background-color .15s, color .15s;
+    }
+    .apply:hover, .apply:focus-visible {
+      background: var(--ink);
+      color: var(--orange);
+      outline: none;
+    }
+
+    .about-wrap { top: calc(var(--about-top, 0) * var(--u)); }
+
+    .about {
+      color: var(--ink);
+      font-weight: 300;
+      font-size: calc(41.6 * var(--u));
+      text-decoration: underline;
+      text-decoration-thickness: calc(3.2 * var(--u));
+      text-underline-offset: calc(var(--ul-offset, 4) * var(--u));
+    }
+    .about:hover { text-decoration-thickness: calc(5 * var(--u)); }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <h1>DumbHacks</h1>
+    <p class="tagline">36 Hours of Building<br>Stupid Shit No One Needs</p>
+    <div class="apply-wrap"><a class="apply" href="#">Apply</a></div>
+    <div class="about-wrap"><a class="about" href="#about">About</a></div>
+  </main>
+</body>
+</html>
