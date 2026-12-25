@@ -15,7 +15,7 @@ npm run preview  # serve dist/ locally
 
 ## Deploy
 
-The site is hosted on Netlify at https://dumbhacks.org. Every push to `main` makes Netlify run `npm run build` and publish `dist/`.
+The site is hosted on GitHub Pages at https://dumbhacks.org. Every push to `main` builds it and publishes `dist/` (see `.github/workflows/deploy.yml`). Repo **Settings > Pages**: Source is **GitHub Actions**, custom domain is `dumbhacks.org`. `public/CNAME` keeps the domain in each build.
 
 Write root-relative paths with `withBase()` from `src/i18n/t.ts`, for example `src={withBase('/logo.svg')}`, so they keep working if the site is ever served under a subpath.
 
