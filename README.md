@@ -1,6 +1,6 @@
 # DumbHacks
 
-Website for DumbHacks, a free 24-hour hackathon in Ho Chi Minh City for building stupid things no one needs. Built with [Astro](https://astro.build), in English (`/`) and Vietnamese (`/vi/`).
+Website for DumbHacks, a free 24-hour hackathon in Ho Chi Minh City for building stupid things no one needs. Built with [Astro](https://astro.build), in Vietnamese (`/`, the default) and English (`/en/`). Old `/vi/` links redirect to `/`.
 
 ## Run it
 

@@ -1,4 +1,20 @@
 ---
-import HomePage from '../../components/HomePage.astro';
+// The Vietnamese page used to live at /vi/. It is now the default, at the root:
+// this page sends old /vi/ links there, keeping any #section in the link.
+import { pathFor } from '../../i18n/t';
+const target = pathFor('vi');
 ---
-<HomePage locale="vi" />
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>DumbHacks</title>
+    <script is:inline define:vars={{ target }}>location.replace(target + location.hash);</script>
+  </head>
+  <body>
+    <p><a href={target}>DumbHacks</a></p>
+  </body>
+</html>

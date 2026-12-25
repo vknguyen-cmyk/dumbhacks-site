@@ -5,8 +5,11 @@ export const dictionaries = { en, vi } as const;
 export type Locale = keyof typeof dictionaries;
 export type Dict = typeof en;
 
+// Vietnamese is the default language: it is served at the site root, English at /en/.
+export const defaultLocale: Locale = 'vi';
+
 export function getDict(locale: string | undefined): Dict {
-  return dictionaries[(locale as Locale) ?? 'en'] ?? en;
+  return dictionaries[(locale as Locale) ?? defaultLocale] ?? dictionaries[defaultLocale];
 }
 
 // The site can live under a subpath (GitHub Pages serves it at /dumbhacks-site/).
@@ -18,5 +21,5 @@ export function withBase(path: string) {
 }
 
 export function pathFor(locale: Locale) {
-  return withBase(locale === 'en' ? '/' : `/${locale}/`);
+  return withBase(locale === defaultLocale ? '/' : `/${locale}/`);
 }
