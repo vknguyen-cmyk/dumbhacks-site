@@ -1,0 +1,326 @@
+{
+  "meta": {
+    "title": "DumbHacks: 24 hours of building stupid things no one needs",
+    "description": "DumbHacks is a free 24-hour hackathon in Ho Chi Minh City for building gloriously useless things. Any topic. Any idea. Apply now."
+  },
+  "nav": {
+    "about": "About",
+    "how": "How it works",
+    "prizes": "Prizes",
+    "schedule": "Schedule",
+    "rules": "Rules",
+    "faq": "FAQ",
+    "apply": "Apply",
+    "switchLabel": "Tiếng Việt",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "badge": "Hackathon · Ho Chi Minh City",
+    "title": "DumbHacks",
+    "tagline": "24 hours of making\nthe unnecessary unforgettable.",
+    "stats": [
+      {
+        "label": "When",
+        "value": "Jan 15–16, 2027"
+      },
+      {
+        "label": "Where",
+        "value": "Le Dinh Building",
+        "detail": "Room 706, 7th floor · 11 Bis Nguyen Gia Thieu, Xuan Hoa Ward, Ho Chi Minh City",
+        "link": "Open map"
+      },
+      {
+        "label": "Cost",
+        "value": "Free"
+      },
+      {
+        "label": "Prize pool",
+        "value": "15,000,000 VND"
+      }
+    ],
+    "apply": "Apply now",
+    "deadline": "Applications close: 11:59 PM, Jan 10, 2027",
+    "sticker": "100% useless"
+  },
+  "marquee": [
+    "Creative",
+    "Free-thinking",
+    "No Limits",
+    "Anything Goes",
+    "Unlimited Topics",
+    "Unconventional",
+    "Fearless",
+    "Experimental",
+    "Playful",
+    "Build Anything",
+    "Wild Ideas",
+    "Open to Everyone"
+  ],
+  "story": {
+    "eyebrow": "What if your idea didn't have to be useful?",
+    "hint": "Keep scrolling",
+    "beats": [
+      {
+        "word": "Unconventional",
+        "text": "Most hackathons ask you to solve a problem. Build something impactful. Create the next big thing. Change the world.",
+        "punch": "But what if, just once, we did none of that?"
+      },
+      {
+        "word": "Anything Goes",
+        "text": "Welcome to DumbHacks — a place where ideas don't need a purpose, products don't need a market, and innovation doesn't need to make sense.",
+        "punch": ""
+      },
+      {
+        "word": "Build Anything",
+        "text": "Want to build an app that generates random excuses for being late? A website dedicated to rating invisible things? Or a machine that does absolutely nothing, but does it beautifully?",
+        "punch": "Go for it."
+      },
+      {
+        "word": "No Limits",
+        "text": "Here, there are no problem statements to follow, no expectations to meet, and no boundaries to hold your imagination back. Your idea can be ridiculous, pointless, absurd, or completely out of this world. We don't care whether it changes society, disrupts an industry, or makes anyone's life better.",
+        "punch": ""
+      },
+      {
+        "word": "Creative",
+        "text": "We just want to see what happens when curious minds are given the freedom to create whatever they want. Because not everything has to change the world. Some things just deserve to exist.",
+        "punch": "Think stupid. Build crazy. Have fun."
+      }
+    ],
+    "cta": "I'm in. Apply"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Five steps to something gloriously useless",
+    "steps": [
+      {
+        "title": "Apply",
+        "text": "Fill in the form. It takes two minutes, about as long as your project will be useful."
+      },
+      {
+        "title": "Find a team",
+        "text": "Come with friends or meet strangers on the day. Teams of 1 to 4."
+      },
+      {
+        "title": "Build",
+        "text": "24 hours to make the dumbest thing you can think of. Any language, any hardware, any topic."
+      },
+      {
+        "title": "Submit & pitch",
+        "text": "Upload your code to Devpost by noon on Saturday, then pitch it to the judges. Bonus points if it actually works. Extra points if it shouldn't."
+      },
+      {
+        "title": "Win (maybe)",
+        "text": "Take home a share of 15,000,000 VND: first, second and third place, Most Viral Project and People's Choice."
+      }
+    ]
+  },
+  "prizes": {
+    "eyebrow": "Prizes",
+    "title": "Awards nobody asked for",
+    "total_label": "Total prize pool",
+    "total": "15,000,000 VND",
+    "items": [
+      {
+        "name": "First prize",
+        "value": "5,000,000 VND",
+        "count": "",
+        "text": "The most gloriously useless build of the event."
+      },
+      {
+        "name": "Second prize",
+        "value": "2,500,000 VND",
+        "count": "× 2 teams",
+        "text": "Two runners-up, equally pointless."
+      },
+      {
+        "name": "Third prize",
+        "value": "1,500,000 VND",
+        "count": "× 2 teams",
+        "text": "Two more teams, still impressively useless."
+      },
+      {
+        "name": "Most Viral Project",
+        "value": "1,000,000 VND",
+        "count": "",
+        "text": "The project people can't stop sharing."
+      },
+      {
+        "name": "People's Choice Award",
+        "value": "1,000,000 VND",
+        "count": "",
+        "text": "Voted by everyone in the room. Laughter counts."
+      }
+    ]
+  },
+  "schedule": {
+    "eyebrow": "Schedule",
+    "title": "24 hours, minute by minute(ish)",
+    "days": [
+      {
+        "day": "Friday",
+        "date": "15/01/2027",
+        "items": [
+          {
+            "time": "9 AM – 11 AM",
+            "text": "Check-in & team forming"
+          },
+          {
+            "time": "11 AM – 12 PM",
+            "text": "Opening ceremony"
+          },
+          {
+            "time": "12 PM",
+            "text": "Hacking begins!",
+            "key": true
+          },
+          {
+            "time": "12 PM – 2 PM",
+            "text": "Lunch"
+          },
+          {
+            "time": "2 PM – 3 PM",
+            "text": "Workshop 1"
+          },
+          {
+            "time": "4 PM – 7 PM",
+            "text": "Office hours with mentors"
+          },
+          {
+            "time": "6 PM – 8 PM",
+            "text": "Dinner"
+          },
+          {
+            "time": "9:30 PM",
+            "text": "Draft submission",
+            "key": true
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "date": "16/01/2027",
+        "items": [
+          {
+            "time": "8 AM – 9 AM",
+            "text": "Breakfast"
+          },
+          {
+            "time": "9 AM – 10:30 AM",
+            "text": "Office hours with mentors"
+          },
+          {
+            "time": "12 PM",
+            "text": "Hacking ends!",
+            "key": true
+          },
+          {
+            "time": "12 PM",
+            "text": "Final submission",
+            "key": true
+          },
+          {
+            "time": "12 PM – 1 PM",
+            "text": "Lunch"
+          },
+          {
+            "time": "12:30 PM – 2:30 PM",
+            "text": "Pitch to the judges"
+          },
+          {
+            "time": "3 PM – 4 PM",
+            "text": "Closing ceremony & awards"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to build something dumb?",
+    "text": "Applications are open. It's free, and it's going to be fun.",
+    "button": "Apply now"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, probably dumb ones",
+    "items": [
+      {
+        "q": "Who can join?",
+        "a": "College students of any major."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Nothing. It's free, and 3 meals are on us: 2 lunches and 1 dinner."
+      },
+      {
+        "q": "Where is it?",
+        "a": "Room 706, 7th floor, Le Dinh Building, 11 Bis Nguyen Gia Thieu, Xuan Hoa Ward, Ho Chi Minh City."
+      },
+      {
+        "q": "Do I need to know how to code?",
+        "a": "Not really. People with limited coding experience can join, and AI coding assistants are allowed."
+      },
+      {
+        "q": "How big can a team be?",
+        "a": "4 hackers maximum per team. Fewer, even 1, is okay, but we encourage finding a full team: you can get a lot more done with 4 people!"
+      },
+      {
+        "q": "What can I build?",
+        "a": "You can and should build something wonderfully stupid, brainrot and funny. If your project is too serious, you are probably doing it wrong."
+      },
+      {
+        "q": "What should I bring?",
+        "a": "Your laptop, charger and a water bottle."
+      }
+    ],
+    "more": "Still wondering? Email us at"
+  },
+  "sponsors": {
+    "eyebrow": "Sponsors",
+    "title": "Partners with questionable judgement",
+    "become": "Become a sponsor"
+  },
+  "final": {
+    "title": "Stop being useful for 24 hours.",
+    "button": "Apply to DumbHacks"
+  },
+  "footer": {
+    "line": "A free 24-hour hackathon in Ho Chi Minh City for building stupid things no one needs.",
+    "contact": "Contact",
+    "follow": "Follow",
+    "rights": "Made with questionable intent."
+  },
+  "rules": {
+    "eyebrow": "Rules",
+    "title": "Rules & code of conduct",
+    "items": [
+      {
+        "lead": "",
+        "text": "Any project submitted must be started and completed during DumbHacks."
+      },
+      {
+        "lead": "4 hackers maximum per team.",
+        "text": "Fewer, even 1, is okay, but we encourage finding a full team: you can get a lot more done with 4 people!"
+      },
+      {
+        "lead": "AI coding tools are allowed.",
+        "text": ""
+      },
+      {
+        "lead": "All code must be uploaded",
+        "text": "before the deadline and linked on Devpost. Demos of a working product with no code uploaded will be disqualified. We recommend a public GitHub repository."
+      },
+      {
+        "lead": "At least 70%",
+        "text": "of your code must be written during the hackathon. Up to 30% can come from public libraries."
+      },
+      {
+        "lead": "Keep it legal and harmless.",
+        "text": ""
+      },
+      {
+        "lead": "",
+        "text": "Work submitted after the deadline will be disqualified."
+      }
+    ]
+  }
+}

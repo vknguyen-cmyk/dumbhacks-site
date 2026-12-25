@@ -1,0 +1,44 @@
+---
+interface Props { items: string[]; }
+const { items } = Astro.props;
+const row = [...items, ...items];
+---
+<div class="marquee" aria-label={items.join(', ')} role="img">
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul class="marquee__row">
+        {row.map((w) => <li>{w}<span class="star">✦</span></li>)}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    background: var(--black);
+    color: var(--yellow);
+    border-block: var(--border);
+    overflow: hidden;
+    padding-block: 1.1rem;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+  }
+  .marquee__row { display: flex; }
+  .marquee li {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.6vw, 1.9rem);
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+  }
+  .star { color: var(--blue); margin-inline: 1.5rem; font-size: 0.7em; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+  }
+</style>

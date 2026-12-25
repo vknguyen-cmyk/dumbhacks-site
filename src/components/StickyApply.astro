@@ -1,0 +1,53 @@
+---
+import ApplyButton from './ApplyButton.astro';
+interface Props { label: string; }
+const { label } = Astro.props;
+---
+<div class="sticky-apply" data-sticky-apply aria-hidden="true">
+  <ApplyButton label={label} size="md" />
+</div>
+
+<script>
+  // Shown on small screens once the hero's Apply button has scrolled away,
+  // hidden again near the final call to action so two buttons never overlap.
+  const bar = document.querySelector<HTMLElement>('[data-sticky-apply]');
+  const hero = document.querySelector('#top');
+  const final = document.querySelector('#final');
+  if (bar && hero && 'IntersectionObserver' in window) {
+    let heroVisible = true;
+    let finalVisible = false;
+    const update = () => {
+      const show = !heroVisible && !finalVisible;
+      bar.classList.toggle('is-visible', show);
+      bar.setAttribute('aria-hidden', String(!show));
+      bar.querySelector('a')?.setAttribute('tabindex', show ? '0' : '-1');
+    };
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+    if (final) new IntersectionObserver(([e]) => { finalVisible = e.isIntersecting; update(); }).observe(final);
+    update();
+  }
+</script>
+
+<style>
+  .sticky-apply {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .sticky-apply {
+      display: block;
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      transform: translateY(150%);
+      transition: transform 0.25s ease;
+    }
+    .sticky-apply.is-visible { transform: none; }
+    :global(body.story-cta) .sticky-apply.is-visible { transform: translateY(150%); }
+    /* yellow ring keeps the black button visible over the black parts of the page */
+    .sticky-apply :global(.apply) { box-shadow: 0 0 0 3px var(--yellow), 6px 6px 0 var(--blue); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-apply { transition: none; }
+  }
+</style>

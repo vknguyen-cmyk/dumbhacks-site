@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "title": "DumbHacks: 24 giờ làm những thứ vô tri chẳng ai cần",
+    "description": "DumbHacks là hackathon miễn phí 24 giờ tại TP. Hồ Chí Minh để làm ra những thứ vô dụng một cách tuyệt vời. Chủ đề gì cũng được. Đăng ký ngay."
+  },
+  "nav": {
+    "about": "Giới thiệu",
+    "how": "Cách tham gia",
+    "prizes": "Giải thưởng",
+    "schedule": "Lịch trình",
+    "rules": "Luật chơi",
+    "faq": "Hỏi đáp",
+    "apply": "Đăng ký",
+    "switchLabel": "English",
+    "skip": "Đến nội dung chính"
+  },
+  "hero": {
+    "badge": "Hackathon · TP. Hồ Chí Minh",
+    "title": "DumbHacks",
+    "tagline": "24 giờ biến những ý tưởng vô tri\nthành siêu phẩm khó quên.",
+    "stats": [
+      {
+        "label": "Thời gian",
+        "value": "15–16/01/2027"
+      },
+      {
+        "label": "Địa điểm",
+        "value": "Toà nhà Lê Đình",
+        "detail": "Phòng 706, tầng 7 · 11 Bis Nguyễn Gia Thiều, P. Xuân Hoà, TP. HCM",
+        "link": "Xem bản đồ"
+      },
+      {
+        "label": "Phí",
+        "value": "Miễn phí"
+      },
+      {
+        "label": "Tổng giải thưởng",
+        "value": "15.000.000 VNĐ"
+      }
+    ],
+    "apply": "Đăng ký ngay",
+    "deadline": "Hạn đăng ký: 23:59 ngày 10/01/2027",
+    "sticker": "100% không giới hạn"
+  },
+  "marquee": [
+    "Sáng tạo",
+    "Tư duy tự do",
+    "Không giới hạn",
+    "Thích gì làm nấy",
+    "Chủ đề không giới hạn",
+    "Phá cách",
+    "Không sợ hãi",
+    "Quậy tới bến",
+    "Build gì cũng được",
+    "Ý tưởng điên rồ",
+    "Ai cũng chơi được"
+  ],
+  "story": {
+    "eyebrow": "Làm ra thứ hữu ích chi cho mệt, vô dụng xíu có sao?",
+    "hint": "Lướt xuống tiếp nhé",
+    "beats": [
+      {
+        "word": "Phá cách",
+        "text": "Hầu hết các hackathon đều bắt ní phải giải quyết một vấn đề lớn lao. Tạo ra giá trị. Đổi mới thế giới.",
+        "punch": "Nhưng lỡ hôm nay tụi mình… lười thì sao?"
+      },
+      {
+        "word": "Thích gì làm nấy",
+        "text": "Chào mừng ní đến với DumbHacks — nơi ý tưởng chẳng cần mục đích, sản phẩm chẳng cần ai mua, và sự sáng tạo thì không cần phải có lý.",
+        "punch": ""
+      },
+      {
+        "word": "Build gì cũng được",
+        "text": "Muốn code một cái app chuyên bịa lý do đi làm trễ? Một trang web chuyên chấm điểm mấy thứ vô hình? Hay một cỗ máy chẳng làm được tích sự gì, nhưng giao diện phải thật \"keo\"?",
+        "punch": "Cứ triển thôi!"
+      },
+      {
+        "word": "Không giới hạn",
+        "text": "Không đề bài, không KPI, không ai phán xét. Ý tưởng của ní có thể lố bịch, vô nghĩa, phi lý hay trên trời rơi xuống cũng được. Tụi mình chẳng quan tâm nó có thay đổi xã hội hay giúp cuộc đời ai bớt khổ hay không.",
+        "punch": ""
+      },
+      {
+        "word": "Sáng tạo",
+        "text": "Tụi mình chỉ tò mò không biết chuyện gì sẽ xảy ra khi tụi 'mỏ hỗn ý tưởng' được xổng chuồng. Vì không phải thứ gì sinh ra cũng để giải cứu thế giới. Có những thứ sinh ra chỉ để... cho vui.",
+        "punch": "Nghĩ tào lao. Code tới bến. Chơi hết mình."
+      }
+    ],
+    "cta": "Nghe hợp lý đấy. Đăng ký"
+  },
+  "how": {
+    "eyebrow": "Cách tham gia",
+    "title": "Năm bước để tạo ra một kiệt tác vô dụng",
+    "steps": [
+      {
+        "title": "Đăng ký",
+        "text": "Điền form mất tầm 2 phút"
+      },
+      {
+        "title": "Lập team",
+        "text": "Kéo hội bạn thân đi cùng hoặc bắt đại một người lạ ngay tại chỗ. Team từ 2 đến 4 người."
+      },
+      {
+        "title": "Build",
+        "text": "Ní có 24 giờ để biến ý tưởng xàm xí nhất trong đầu thành sự thật. Ngôn ngữ nào, phần cứng nào, chủ đề nào cũng cân hết."
+      },
+      {
+        "title": "Nộp bài & pitch",
+        "text": "Đẩy code lên Devpost trước 12h trưa thứ Bảy, sau đó lên \"chém gió\" trước ban giám khảo. Có điểm cộng nếu nó chạy được, và cộng thêm điểm nếu... đáng lẽ ra nó không nên chạy nổi."
+      },
+      {
+        "title": "Nhận giải (nếu hên)",
+        "text": "Rinh về một phần trong tổng giải thưởng 15.000.000 VNĐ: Nhất, Nhì, Ba, Most Viral Project và People's Choice Award."
+      }
+    ]
+  },
+  "prizes": {
+    "eyebrow": "Giải thưởng",
+    "title": "Những giải thưởng chẳng ai xin",
+    "total_label": "Tổng giải thưởng",
+    "total": "15.000.000 VNĐ",
+    "items": [
+      {
+        "name": "Giải Nhất",
+        "value": "5.000.000 VNĐ",
+        "count": "",
+        "text": "Siêu phẩm vô tri xuất sắc nhất sự kiện."
+      },
+      {
+        "name": "Giải Nhì",
+        "value": "2.500.000 VNĐ",
+        "count": "× 2 giải",
+        "text": "Hai đội về nhì, vô dụng không kém."
+      },
+      {
+        "name": "Giải Ba",
+        "value": "1.500.000 VNĐ",
+        "count": "× 2 giải",
+        "text": "Hai đội hạng ba, vẫn vô dụng một cách đáng nể."
+      },
+      {
+        "name": "Most Viral Project",
+        "value": "1.000.000 VNĐ",
+        "count": "",
+        "text": "Dự án được chia sẻ, bàn tán nhiều nhất."
+      },
+      {
+        "name": "People's Choice Award",
+        "value": "1.000.000 VNĐ",
+        "count": "",
+        "text": "Được lòng dân nhất: do cả khán phòng bình chọn. Cứ làm người ta cười ngất là có điểm."
+      }
+    ]
+  },
+  "schedule": {
+    "eyebrow": "Lịch trình",
+    "title": "24 giờ",
+    "days": [
+      {
+        "day": "Thứ Sáu",
+        "date": "15/01/2027",
+        "items": [
+          {
+            "time": "09:00 – 11:00",
+            "text": "Check-in và lập team"
+          },
+          {
+            "time": "11:00 – 12:00",
+            "text": "Khai mạc"
+          },
+          {
+            "time": "12:00",
+            "text": "Bắt đầu hack!",
+            "key": true
+          },
+          {
+            "time": "12:00 – 14:00",
+            "text": "Phát cơm trưa"
+          },
+          {
+            "time": "14:00 – 15:00",
+            "text": "Workshop 1"
+          },
+          {
+            "time": "16:00 – 19:00",
+            "text": "Giờ hỏi đáp với mentor"
+          },
+          {
+            "time": "18:00 – 20:00",
+            "text": "Phát cơm tối"
+          },
+          {
+            "time": "21:30",
+            "text": "Nộp bản nháp",
+            "key": true
+          }
+        ]
+      },
+      {
+        "day": "Thứ Bảy",
+        "date": "16/01/2027",
+        "items": [
+          {
+            "time": "08:00 – 09:00",
+            "text": "Phát bữa sáng"
+          },
+          {
+            "time": "09:00 – 10:30",
+            "text": "Giờ hỏi đáp với mentor"
+          },
+          {
+            "time": "12:00",
+            "text": "Kết thúc hack!",
+            "key": true
+          },
+          {
+            "time": "12:00",
+            "text": "Nộp bài chính thức",
+            "key": true
+          },
+          {
+            "time": "12:00 – 13:00",
+            "text": "Phát cơm trưa"
+          },
+          {
+            "time": "12:30 – 14:30",
+            "text": "Pitch trước ban giám khảo"
+          },
+          {
+            "time": "15:00 – 16:00",
+            "text": "Bế mạc và trao giải"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "title": "Sẵn sàng làm một thứ ngớ ngẩn chưa?",
+    "text": "Đã mở cổng đăng ký. Miễn phí hoàn toàn, không vui không lấy tiền (tại có thu đâu mà lấy).",
+    "button": "Đăng ký ngay"
+  },
+  "faq": {
+    "eyebrow": "Hỏi đáp",
+    "title": "Hỏi nhanh đáp đại (có thể cũng vô tri không kém)",
+    "items": [
+      {
+        "q": "Ai được tham gia?",
+        "a": "Sinh viên đại học thuộc mọi chuyên ngành."
+      },
+      {
+        "q": "Tham gia tốn bao nhiêu tiền?",
+        "a": "Không đồng nào. Hoàn toàn miễn phí, còn được bao 3 bữa ăn (2 bữa trưa, 1 bữa tối)."
+      },
+      {
+        "q": "Tổ chức ở đâu?",
+        "a": "Phòng 706, tầng 7, Toà nhà Lê Đình, 11 Bis Nguyễn Gia Thiều, P. Xuân Hoà, TP. Hồ Chí Minh."
+      },
+      {
+        "q": "Mình có cần biết code không?",
+        "a": "Không hẳn. Người mới biết chút ít về code vẫn tham gia được, và thoải mái dùng AI để code."
+      },
+      {
+        "q": "Một team tối đa mấy người?",
+        "a": "Tối đa 4 người/team. Đi mấy người cũng được, nhưng khuyến khích đủ 4 cho đông vui (và đỡ cực khi chạy deadline)!"
+      },
+      {
+        "q": "Mình được làm gì?",
+        "a": "Cứ làm một thứ xàm xí một cách tuyệt vời, brainrot và thật hài."
+      },
+      {
+        "q": "Cần mang theo gì?",
+        "a": "Laptop, sạc và bình nước. Còn lại để tụi mình lo"
+      }
+    ],
+    "more": "Vẫn còn thắc mắc? Email tụi mình tại"
+  },
+  "sponsors": {
+    "eyebrow": "Nhà tài trợ",
+    "title": "Những đối tác chịu chơi tới bến",
+    "become": "Trở thành nhà tài trợ"
+  },
+  "final": {
+    "title": "Tạm ngưng làm người có ích trong 24 giờ.",
+    "button": "Đăng ký DumbHacks"
+  },
+  "footer": {
+    "line": "Hackathon miễn phí 24 giờ tại TP. Hồ Chí Minh để cùng nhau làm ra những thứ ngớ ngẩn chẳng ai mượn.",
+    "contact": "Liên hệ",
+    "follow": "Theo dõi",
+    "rights": "Được tạo ra với một mục đích vô cùng khó hiểu."
+  },
+  "rules": {
+    "eyebrow": "Luật chơi",
+    "title": "Luật chơi và quy tắc ứng xử",
+    "items": [
+      {
+        "lead": "",
+        "text": "Dự án nộp phải được bắt đầu và hoàn thành trong thời gian diễn ra DumbHacks."
+      },
+      {
+        "lead": "Tối đa 4 người/team.",
+        "text": "Đi mấy người cũng được, nhưng khuyến khích đủ 4 cho đông vui (và đỡ cực khi chạy deadline)!"
+      },
+      {
+        "lead": "Thoải mái dùng AI để code.",
+        "text": "(Thời đại nào rồi mà còn cấm)."
+      },
+      {
+        "lead": "Toàn bộ code phải được upload",
+        "text": "trước hạn chót và gắn link trên Devpost. Dự án demo chạy được nhưng không upload code sẽ bị loại. Tụi mình khuyến nghị dùng một repository GitHub public."
+      },
+      {
+        "lead": "Ít nhất 70%",
+        "text": "code phải tự viết trong lúc hackathon diễn ra. Tối đa 30% được mượn từ thư viện công khai."
+      },
+      {
+        "lead": "Đừng phạm pháp, đừng làm hại ai là được.",
+        "text": ""
+      },
+      {
+        "lead": "",
+        "text": "Bài nộp sau hạn chót sẽ bị loại."
+      }
+    ]
+  }
+}

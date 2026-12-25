@@ -1,0 +1,63 @@
+---
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; }
+const { t } = Astro.props;
+---
+<section class="section section--yellow" id="schedule">
+  <div class="wrap">
+    <p class="eyebrow">{t.schedule.eyebrow}</p>
+    <h2 class="section-title">{t.schedule.title}</h2>
+    <div class="days">
+      {t.schedule.days.map((d) => (
+        <div class="day card">
+          <h3 class="day__title">{d.day} <span class="day__date">{d.date}</span></h3>
+          <ol class="timeline">
+            {d.items.map((it) => (
+              <li class:list={{ 'is-key': 'key' in it && it.key }}>
+                <span class="time">{it.time}</span>
+                <span class="what">{it.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; align-items: start; }
+  .day__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: var(--border);
+  }
+  .day__date {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    background: var(--black);
+    color: var(--yellow);
+    padding: 0.15em 0.6em;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    gap: 1rem;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px dashed var(--gray);
+  }
+  .timeline li:last-child { border-bottom: 0; }
+  .time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .timeline li.is-key { background: var(--yellow); border-bottom-color: transparent; font-weight: 700; }
+  .timeline li.is-key .what::after { content: ' ★'; color: var(--blue); }
+  @media (max-width: 500px) {
+    .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+</style>

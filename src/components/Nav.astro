@@ -1,0 +1,72 @@
+---
+import ApplyButton from './ApplyButton.astro';
+import LangSwitch from './LangSwitch.astro';
+import type { Dict, Locale } from '../i18n/t';
+import { pathFor } from '../i18n/t';
+
+interface Props { t: Dict; locale: Locale; }
+const { t, locale } = Astro.props;
+const links = [
+  { href: '#about', label: t.nav.about },
+  { href: '#how', label: t.nav.how },
+  { href: '#prizes', label: t.nav.prizes },
+  { href: '#schedule', label: t.nav.schedule },
+  { href: '#rules', label: t.nav.rules },
+  { href: '#faq', label: t.nav.faq },
+];
+---
+<header class="nav">
+  <div class="nav__inner wrap">
+    <a class="nav__logo" href={pathFor(locale)} aria-label="DumbHacks">
+      <img src="/logo.svg" alt="" width="187" height="24" />
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <LangSwitch locale={locale} label={t.nav.switchLabel} />
+      <ApplyButton label={t.nav.apply} size="sm" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--yellow);
+    border-bottom: var(--border);
+  }
+  .nav__inner {
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .nav__logo img { height: 24px; width: auto; }
+  nav { margin-inline: auto; }
+  .nav__links { display: flex; gap: clamp(1rem, 1.6vw, 1.75rem); }
+  .nav__links a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    background-image: linear-gradient(var(--black), var(--black));
+    background-size: 0 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.2s;
+    padding-bottom: 2px;
+  }
+  .nav__links a:hover { background-size: 100% 2px; }
+  .nav__actions { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
+  nav + .nav__actions { margin-left: 0; }
+
+  @media (max-width: 1080px) {
+    nav { display: none; }
+    .nav__logo img { height: 18px; }
+    .nav__actions { margin-left: auto !important; }
+  }
+</style>

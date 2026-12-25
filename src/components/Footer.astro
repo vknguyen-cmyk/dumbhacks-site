@@ -1,0 +1,43 @@
+---
+import { site } from '../config';
+import LangSwitch from './LangSwitch.astro';
+import type { Dict, Locale } from '../i18n/t';
+interface Props { t: Dict; locale: Locale; }
+const { t, locale } = Astro.props;
+---
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="/logo.svg" alt="DumbHacks" width="2029" height="261" />
+      <p>{t.footer.line}</p>
+    </div>
+    <div>
+      <h3>{t.footer.contact}</h3>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div>
+      <h3>{t.footer.follow}</h3>
+      <ul>{site.socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© {new Date().getFullYear()} DumbHacks. {t.footer.rights}</p>
+    <LangSwitch locale={locale} label={t.nav.switchLabel} />
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--yellow); border-top: var(--border); padding-block: 3.5rem 2rem; }
+  .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+  .footer__brand img { width: min(100%, 320px); height: auto; margin-bottom: 1rem; }
+  .footer__brand p { max-width: 40ch; }
+  h3 { font-size: 0.85rem; font-family: var(--font-body); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .footer a { font-weight: 600; }
+  .footer a:hover { color: var(--blue); }
+  .footer__bottom {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--black);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 700px) { .footer__inner { grid-template-columns: 1fr; } }
+</style>
