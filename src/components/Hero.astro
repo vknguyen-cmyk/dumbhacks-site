@@ -1,0 +1,147 @@
+---
+import ApplyButton from './ApplyButton.astro';
+import { site } from '../config';
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; }
+const { t } = Astro.props;
+const [line1, line2] = t.hero.tagline.split('\n');
+---
+<section class="hero" id="top">
+  <div class="hero__inner wrap">
+    <p class="hero__badge">{t.hero.badge}</p>
+    <h1 class="hero__title">
+      <img src="/logo.svg" alt={t.hero.title} width="2029" height="261" />
+    </h1>
+    <p class="hero__tagline">{line1}{' '}<br />{line2}</p>
+
+    <div class="hero__cta">
+      <ApplyButton label={t.hero.apply} size="xl" class="hero__apply" />
+      <p class="hero__deadline">{t.hero.deadline}</p>
+    </div>
+
+    <ul class="hero__stats">
+      {t.hero.stats.map((s) => (
+        <li class="hero__stat">
+          <span class="hero__stat-label">{s.label}</span>
+          <span class="hero__stat-value display">{s.value}</span>
+          {'detail' in s && s.detail && <span class="hero__stat-detail">{s.detail}</span>}
+          {'link' in s && s.link && (
+            <a class="hero__stat-link" href={site.mapUrl} target="_blank" rel="noopener">{s.link} →</a>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <span class="hero__sticker" aria-hidden="true">{t.hero.sticker}</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - var(--nav-h));
+    display: grid;
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 6rem);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.18) 1px, transparent 0) 0 0 / 22px 22px,
+      var(--yellow);
+  }
+  .hero__inner { position: relative; text-align: center; }
+
+  .hero__badge {
+    display: inline-block;
+    border: 2px solid var(--black);
+    background: var(--white);
+    padding: 0.35em 0.9em;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .hero__title img {
+    width: min(100%, 1000px);
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .hero__tagline {
+    font-weight: 500;
+    font-size: clamp(1.3rem, 3.2vw, 2.3rem);
+    line-height: 1.2;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    text-wrap: balance;
+  }
+
+  .hero__cta { margin-top: clamp(2rem, 5vw, 3rem); }
+  .hero__deadline { margin-top: 1.1rem; font-weight: 600; font-size: 0.95rem; }
+
+  :global(.hero__apply:hover) { animation: wiggle 0.4s ease; }
+  @keyframes wiggle {
+    0%, 100% { rotate: 0deg; }
+    25% { rotate: -2deg; }
+    75% { rotate: 2deg; }
+  }
+
+  .hero__stats {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 0.8fr 1.1fr;
+    gap: 1rem;
+    max-width: 1120px;
+    margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+  }
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 1rem 1.1rem;
+    text-align: left;
+  }
+  .hero__stat-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .hero__stat-value { font-size: clamp(1rem, 1.7vw, 1.25rem); }
+  .hero__stat-detail { font-size: 0.85rem; font-weight: 500; line-height: 1.35; margin-top: 0.2rem; }
+  .hero__stat-link { font-size: 0.85rem; font-weight: 700; margin-top: 0.35rem; text-underline-offset: 3px; }
+  .hero__stat-link:hover { background: var(--yellow); }
+  .hero__stat:last-child { background: var(--blue); }
+  .hero__stat:last-child .hero__stat-label { color: var(--black); }
+
+  .hero__sticker {
+    position: absolute;
+    top: 3.5rem;
+    right: 0;
+    rotate: 12deg;
+    background: var(--blue);
+    border: var(--border);
+    box-shadow: 4px 4px 0 var(--black);
+    padding: 0.5em 0.9em;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    border-radius: 999px;
+  }
+
+  @media (max-width: 1000px) {
+    .hero__stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .hero__stats { grid-template-columns: 1fr; }
+    .hero__sticker { top: auto; bottom: calc(100% + 0.4rem); right: 0.25rem; rotate: 6deg; font-size: 0.75rem; }
+    .hero__inner { margin-top: 1.5rem; }
+    .hero__tagline br { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.hero__apply:hover) { animation: none; }
+  }
+</style>

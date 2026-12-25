@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Marquee from './Marquee.astro';
+import StoryScroll from './StoryScroll.astro';
+import HowItWorks from './HowItWorks.astro';
+import Prizes from './Prizes.astro';
+import Schedule from './Schedule.astro';
+import Rules from './Rules.astro';
+import CtaBand from './CtaBand.astro';
+import FAQ from './FAQ.astro';
+import Sponsors from './Sponsors.astro';
+import FinalCTA from './FinalCTA.astro';
+import Footer from './Footer.astro';
+import StickyApply from './StickyApply.astro';
+import { getDict, type Locale } from '../i18n/t';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = getDict(locale);
+---
+<Base t={t} locale={locale}>
+  <a class="skip-link" href="#main">{t.nav.skip}</a>
+  <Nav t={t} locale={locale} />
+  <main id="main">
+    <Hero t={t} />
+    <Marquee items={t.marquee} />
+    <StoryScroll t={t} />
+    <HowItWorks t={t} />
+    <Prizes t={t} />
+    <Schedule t={t} />
+    <Rules t={t} />
+    <CtaBand t={t} />
+    <FAQ t={t} />
+    <Sponsors t={t} />
+    <FinalCTA t={t} />
+  </main>
+  <Footer t={t} locale={locale} />
+  <StickyApply label={t.nav.apply} />
+</Base>

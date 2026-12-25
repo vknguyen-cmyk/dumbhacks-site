@@ -1,0 +1,58 @@
+---
+import { site } from '../config';
+
+interface Props {
+  label: string;
+  size?: 'sm' | 'md' | 'xl';
+  tone?: 'black' | 'yellow' | 'white';
+  class?: string;
+}
+const { label, size = 'md', tone = 'black', class: extra = '' } = Astro.props;
+const external = site.formUrl.startsWith('http');
+---
+<a
+  class:list={['apply', `apply--${size}`, `apply--${tone}`, extra]}
+  href={site.formUrl}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  data-apply
+>
+  <span>{label}</span>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+</a>
+
+<style>
+  .apply {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: var(--border);
+    white-space: nowrap;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s;
+  }
+  .apply svg { transition: transform 0.15s ease; }
+  .apply:hover svg { transform: translateX(4px); }
+
+  .apply--sm { font-size: 0.85rem; padding: 0.55em 1em; border-width: 2px; }
+  .apply--md { font-size: 1.05rem; padding: 0.85em 1.5em; box-shadow: var(--shadow); }
+  .apply--xl { font-size: clamp(1.25rem, 3vw, 1.9rem); padding: 0.8em 1.5em; border-width: 4px; box-shadow: 8px 8px 0 var(--blue); }
+
+  .apply--black { background: var(--black); color: var(--yellow); }
+  .apply--yellow { background: var(--yellow); color: var(--black); }
+  .apply--white { background: var(--white); color: var(--black); }
+
+  .apply--md:hover, .apply--xl:hover { transform: translate(-3px, -3px); }
+  .apply--md:hover { box-shadow: 9px 9px 0 var(--black); }
+  .apply--xl:hover { box-shadow: 11px 11px 0 var(--blue); }
+  .apply--md:active, .apply--xl:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--black); }
+  .apply--sm:hover { background: var(--blue); color: var(--black); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apply, .apply svg { transition: none; }
+  }
+</style>

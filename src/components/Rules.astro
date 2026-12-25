@@ -1,0 +1,47 @@
+---
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; }
+const { t } = Astro.props;
+---
+<section class="section section--black" id="rules">
+  <div class="wrap">
+    <p class="eyebrow">{t.rules.eyebrow}</p>
+    <h2 class="section-title">{t.rules.title}</h2>
+    <ol class="rules">
+      {t.rules.items.map((r, i) => (
+        <li class="rule">
+          <span class="rule__num display">{String(i + 1).padStart(2, '0')}</span>
+          <p>
+            {r.lead && <strong>{r.lead}</strong>}
+            {r.lead && r.text && ' '}
+            {r.text}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 0 3rem;
+  }
+  .rule {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.25rem;
+    border-top: 2px solid rgb(255 255 255 / 0.25);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .rule__num { color: var(--blue); font-size: 1.6rem; }
+  .rule strong { color: var(--yellow); font-weight: 700; }
+  @media (max-width: 500px) {
+    .rules { grid-template-columns: 1fr; }
+    .rule { grid-template-columns: 2.75rem 1fr; font-size: 1rem; }
+  }
+</style>

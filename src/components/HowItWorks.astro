@@ -1,0 +1,44 @@
+---
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; }
+const { t } = Astro.props;
+---
+<section class="section section--white" id="how">
+  <div class="wrap">
+    <p class="eyebrow">{t.how.eyebrow}</p>
+    <h2 class="section-title">{t.how.title}</h2>
+    <ol class="steps">
+      {t.how.steps.map((s, i) => (
+        <li class="step card">
+          <span class="step__num display">{i + 1}</span>
+          <h3 class="step__title">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .step { display: flex; flex-direction: column; gap: 0.6rem; transition: transform 0.15s; }
+  .step:nth-child(odd) { rotate: -0.6deg; }
+  .step:nth-child(even) { rotate: 0.6deg; }
+  .step:hover { transform: translateY(-4px); }
+  .step__num {
+    display: grid;
+    place-items: center;
+    width: 3rem; height: 3rem;
+    background: var(--yellow);
+    border: var(--border);
+    font-size: 1.6rem;
+  }
+  .step:nth-child(3) .step__num { background: var(--blue); }
+  .step__title { font-size: 1.15rem; }
+  .step p { font-size: 0.98rem; }
+  @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
+</style>

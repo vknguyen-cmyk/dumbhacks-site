@@ -1,0 +1,94 @@
+---
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; }
+const { t } = Astro.props;
+---
+<section class="section section--black" id="prizes">
+  <div class="wrap">
+    <p class="eyebrow">{t.prizes.eyebrow}</p>
+    <div class="head">
+      <h2 class="section-title">{t.prizes.title}</h2>
+      <p class="total">
+        <span class="total__label">{t.prizes.total_label}</span>
+        <span class="total__value display">{t.prizes.total}</span>
+      </p>
+    </div>
+    <ul class="prizes">
+      {t.prizes.items.map((p, i) => (
+        <li class:list={['prize', { 'prize--hl': i === 0 }]}>
+          <h3 class="prize__name">{p.name}</h3>
+          <p class="prize__value display">{p.value}</p>
+          {p.count && <p class="prize__count">{p.count}</p>}
+          <p class="prize__text">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  .head .section-title { margin-bottom: 0; }
+  .total {
+    display: flex;
+    flex-direction: column;
+    background: var(--yellow);
+    color: var(--black);
+    padding: 1rem 1.5rem;
+    box-shadow: 6px 6px 0 var(--blue);
+    rotate: -2deg;
+  }
+  .total__label { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .total__value { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
+
+  .prizes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+  }
+  /* first prize spans the top row wide; the rest sit two and three across */
+  .prize { grid-column: span 2; }
+  .prize:nth-child(1) { grid-column: span 4; }
+  .prize:nth-child(2) { grid-column: span 2; }
+  .prize:nth-child(3), .prize:nth-child(4), .prize:nth-child(5) { grid-column: span 2; }
+
+  .prize {
+    border: 3px solid var(--yellow);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    box-shadow: 6px 6px 0 var(--blue);
+  }
+  .prize--hl { background: var(--yellow); color: var(--black); }
+  .prize__name { font-size: 1.2rem; }
+  .prize__value { font-size: clamp(1.5rem, 2.4vw, 1.9rem); color: var(--yellow); }
+  .prize--hl .prize__value { color: var(--black); font-size: clamp(2rem, 4vw, 3.2rem); }
+  .prize__count {
+    align-self: flex-start;
+    background: var(--blue);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.1em 0.6em;
+  }
+  .prize__text { color: var(--gray); margin-top: 0.25rem; }
+  .prize--hl .prize__text { color: var(--black); font-weight: 500; }
+
+  @media (max-width: 900px) {
+    .prizes { grid-template-columns: 1fr 1fr; }
+    .prize, .prize:nth-child(n) { grid-column: span 1; }
+    .prize:nth-child(1) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .prizes { grid-template-columns: 1fr; }
+    .total { rotate: 0deg; }
+  }
+</style>

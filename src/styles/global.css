@@ -1,0 +1,96 @@
+:root {
+  --yellow: #FFF100;
+  --blue: #1A9CFF;
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray: #D9D9D9;
+
+  --font-display: "Bungee", Impact, sans-serif; /* capitals only, like the logo */
+  --font-body: "Chakra Petch", system-ui, sans-serif;
+
+  --border: 3px solid var(--black);
+  --shadow: 6px 6px 0 var(--black);
+  --shadow-blue: 6px 6px 0 var(--blue);
+  --radius: 0;
+  --wrap: 1200px;
+  --nav-h: 68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12; /* room for stacked Vietnamese marks on capitals */
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+
+.section { padding-block: clamp(4rem, 10vw, 8rem); }
+.section--white { background: var(--white); }
+.section--black { background: var(--black); color: var(--white); }
+.section--yellow { background: var(--yellow); }
+.section--blue { background: var(--blue); }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3em 0.7em;
+  background: var(--black);
+  color: var(--yellow);
+  margin-bottom: 1.25rem;
+}
+.section--black .eyebrow { background: var(--yellow); color: var(--black); }
+
+.section-title {
+  font-size: clamp(1.7rem, 4.2vw, 3.2rem);
+  max-width: 22ch;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.card {
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--black); color: var(--yellow);
+  padding: 0.6rem 1rem; font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
