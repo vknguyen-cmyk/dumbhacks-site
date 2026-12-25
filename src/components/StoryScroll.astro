@@ -3,6 +3,7 @@
 // Beats come from `story.beats` in src/i18n/en.json and vi.json: add, remove or reword them there.
 // Each beat has a big `word`, a `text`, and an optional `punch` line shown in bold after the text.
 // The grid is laid out for five beats; with more or fewer, extra cards simply flow on.
+// On phones the cards become a horizontal carousel: swipe, or use the arrow buttons.
 import ApplyButton from './ApplyButton.astro';
 import type { Dict } from '../i18n/t';
 interface Props { t: Dict; }
@@ -10,11 +11,11 @@ const { t } = Astro.props;
 const beats = t.story.beats;
 const themes = ['black', 'white', 'yellow', 'blue'];
 ---
-<section class="story" id="about">
+<section class="story" id="about" data-story>
   <div class="story__wrap">
     <h2 class="story__eyebrow">{t.story.eyebrow}</h2>
 
-    <ol class="story__grid">
+    <ol class="story__grid" data-story-track>
       {beats.map((b, i) => (
         <li class="story__card" data-theme={themes[i % themes.length]} data-slot={i + 1}>
           <span class="story__num">{String(i + 1).padStart(2, '0')} / {String(beats.length).padStart(2, '0')}</span>
@@ -27,8 +28,52 @@ const themes = ['black', 'white', 'yellow', 'blue'];
         </li>
       ))}
     </ol>
+
+    <div class="story__controls">
+      <button type="button" class="story__btn" data-story-prev aria-label={t.story.prev}>←</button>
+      <span class="story__count" aria-live="polite"><span data-story-current>1</span> / {beats.length}</span>
+      <button type="button" class="story__btn" data-story-next aria-label={t.story.next}>→</button>
+    </div>
   </div>
 </section>
+
+<script>
+  // Phone carousel: the arrow buttons scroll one card at a time; the counter follows swipes too.
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('[data-story-track]')!;
+    const cards = [...track.children] as HTMLElement[];
+    const prev = section.querySelector<HTMLButtonElement>('[data-story-prev]')!;
+    const next = section.querySelector<HTMLButtonElement>('[data-story-next]')!;
+    const current = section.querySelector<HTMLElement>('[data-story-current]')!;
+
+    const index = () => {
+      const left = track.scrollLeft;
+      let best = 0;
+      cards.forEach((c, i) => {
+        if (Math.abs(c.offsetLeft - track.offsetLeft - left) < Math.abs(cards[best].offsetLeft - track.offsetLeft - left)) best = i;
+      });
+      return best;
+    };
+    const update = () => {
+      const i = index();
+      current.textContent = String(i + 1);
+      prev.disabled = i === 0;
+      next.disabled = i === cards.length - 1;
+    };
+    const go = (step: number) => {
+      const i = Math.min(Math.max(index() + step, 0), cards.length - 1);
+      track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
 
 <style>
   .story {
@@ -101,6 +146,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
   }
   .story__card[data-slot='5'] .story__punch { font-size: clamp(1.15rem, 2.2vw, 1.75rem); padding-top: 0; }
   .story__cta { margin-top: 1.5rem; }
+  .story__controls { display: none; }
 
   /* ---- Themes: background, text and keyword colour per card ---- */
   .story__card[data-theme='black'] { background: var(--black); color: var(--white); --word: var(--yellow); }
@@ -124,11 +170,51 @@ const themes = ['black', 'white', 'yellow', 'blue'];
     .story__card[data-slot='5'] { grid-column: 1 / -1; }
   }
 
-  /* ---- Phones: one column ---- */
+  /* ---- Phones: a horizontal carousel, one card at a time ---- */
   @media (max-width: 640px) {
-    .story__grid { grid-template-columns: 1fr; }
-    .story__card[data-slot] { grid-column: 1 / -1; }
-    .story__card[data-slot='5'] { display: flex; }
-    .story__card[data-slot='5'] .story__punch { margin-top: 1rem; }
+    .story__grid {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      /* room for the cards' offset shadow */
+      padding: 0 8px 8px 0;
+      margin-right: -1.25rem;
+      padding-right: calc(1.25rem + 8px);
+    }
+    .story__grid::-webkit-scrollbar { display: none; }
+    .story__card[data-slot] {
+      flex: 0 0 86%;
+      scroll-snap-align: start;
+      display: flex;
+    }
+    .story__card[data-slot='5'] .story__punch { margin-top: auto; padding-top: 1rem; }
+
+    .story__controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .story__btn {
+      width: 3rem;
+      height: 3rem;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--black);
+      border: 3px solid var(--yellow);
+      box-shadow: 4px 4px 0 var(--blue);
+      font: 700 1.3rem/1 var(--font-body);
+      cursor: pointer;
+    }
+    .story__btn:disabled { background: transparent; color: var(--white); border-color: rgb(255 255 255 / 0.35); box-shadow: none; opacity: 0.6; cursor: default; }
+    .story__count { font-weight: 700; letter-spacing: 0.1em; min-width: 4.5ch; text-align: center; }
+  }
+  @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+    .story__grid { scroll-behavior: auto; }
   }
 </style>

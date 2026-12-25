@@ -59,6 +59,8 @@
   "story": {
     "eyebrow": "What if your idea didn't have to be useful?",
     "hint": "Keep scrolling",
+    "prev": "Previous",
+    "next": "Next",
     "beats": [
       {
         "word": "Unconventional",

@@ -58,6 +58,8 @@
   "story": {
     "eyebrow": "Làm ra thứ hữu ích chi cho mệt, vô dụng xíu có sao?",
     "hint": "Lướt xuống tiếp nhé",
+    "prev": "Trước",
+    "next": "Tiếp",
     "beats": [
       {
         "word": "Phá cách",
