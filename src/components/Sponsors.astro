@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../i18n/t';
 import { site } from '../config';
 import type { Dict } from '../i18n/t';
 interface Props { t: Dict; }
@@ -16,8 +17,8 @@ const sponsors: { name: string; logo: string; href?: string }[] = [
       {sponsors.map((s) => (
         <li class="logo">
           {s.href
-            ? <a href={s.href} target="_blank" rel="noopener"><img src={s.logo} alt={s.name} /></a>
-            : <img src={s.logo} alt={s.name} />}
+            ? <a href={s.href} target="_blank" rel="noopener"><img src={withBase(s.logo)} alt={s.name} /></a>
+            : <img src={withBase(s.logo)} alt={s.name} />}
         </li>
       ))}
     </ul>

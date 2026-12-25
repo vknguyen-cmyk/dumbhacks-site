@@ -9,6 +9,14 @@ export function getDict(locale: string | undefined): Dict {
   return dictionaries[(locale as Locale) ?? 'en'] ?? en;
 }
 
+// The site can live under a subpath (GitHub Pages serves it at /dumbhacks-site/).
+// Run every root-relative path through withBase so links and images work there too.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function withBase(path: string) {
+  return BASE + (path.startsWith('/') ? path : `/${path}`);
+}
+
 export function pathFor(locale: Locale) {
-  return locale === 'en' ? '/' : `/${locale}/`;
+  return withBase(locale === 'en' ? '/' : `/${locale}/`);
 }

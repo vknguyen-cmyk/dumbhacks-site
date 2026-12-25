@@ -13,6 +13,12 @@ npm run preview  # serve dist/ locally
 
 `dist/` is plain static files, so it can be hosted anywhere (Vercel, Netlify, GitHub Pages).
 
+## Deploy
+
+Every push to `main` builds the site and publishes it to GitHub Pages at https://vknguyen-cmyk.github.io/dumbhacks-site/ (see `.github/workflows/deploy.yml`). One-time setup: repo **Settings > Pages > Source: GitHub Actions**.
+
+The site lives under `/dumbhacks-site/`, so write root-relative paths with `withBase()` from `src/i18n/t.ts`, for example `src={withBase('/logo.svg')}`. With a custom domain later, set `site` to it in `astro.config.mjs` and remove `base`.
+
 ## Where to edit things
 
 | What | File |
@@ -23,7 +29,7 @@ npm run preview  # serve dist/ locally
 | Scroll story (the "Why DumbHacks?" part) | `story.beats` in both JSON files |
 | Sponsor logos | `sponsors` list at the top of `src/components/Sponsors.astro`, logo files in `public/sponsors/` |
 | Colours, fonts, borders | `src/styles/global.css` |
-| Real domain (for share links) | `site` in `astro.config.mjs` |
+| Real domain (for share links) | `site` and `base` in `astro.config.mjs` |
 
 Both JSON files have the same keys. Change one, change the other.
 
@@ -38,7 +44,6 @@ Everything marked TBA / "Sẽ công bố" or "Placeholder" / "Nội dung tạm":
 - Devpost link (the rules mention Devpost)
 - Social links (`socials` in `src/config.ts`)
 - TRIVITEC's website link, if the logo should link somewhere (`src/components/Sponsors.astro`)
-- The site domain in `astro.config.mjs`
 
 ## Design
 
