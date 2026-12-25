@@ -14,7 +14,10 @@ const { t, locale } = Astro.props;
     </div>
     <div>
       <h3>{t.footer.contact}</h3>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></li>
+      </ul>
     </div>
     <div>
       <h3>{t.footer.follow}</h3>

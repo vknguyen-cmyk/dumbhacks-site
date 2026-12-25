@@ -5,6 +5,8 @@ export const site = {
   // Google Maps search for the venue, used by the map link under Where in the hero.
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=To%C3%A0%20nh%C3%A0%20L%C3%AA%20%C4%90%C3%ACnh%2C%2011%20Bis%20Nguy%E1%BB%85n%20Gia%20Thi%E1%BB%81u%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh',
   email: 'vk@dumbhacks.org',
+  // Contact phone: `display` is what people see, `tel` is the number the link dials (no spaces, no leading 0 after +84).
+  phone: { display: '+84 79 565 3939', tel: '+84795653939' },
   socials: [
     { label: 'Instagram', href: '#' }, // TODO
     { label: 'Facebook', href: '#' }, // TODO
