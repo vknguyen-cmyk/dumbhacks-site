@@ -15,9 +15,9 @@ npm run preview  # serve dist/ locally
 
 ## Deploy
 
-Every push to `main` builds the site and publishes it to GitHub Pages at https://vknguyen-cmyk.github.io/dumbhacks-site/ (see `.github/workflows/deploy.yml`). One-time setup: repo **Settings > Pages > Source: GitHub Actions**.
+The site is hosted on Netlify at https://dumbhacks.org. Every push to `main` makes Netlify run `npm run build` and publish `dist/`.
 
-The site lives under `/dumbhacks-site/`, so write root-relative paths with `withBase()` from `src/i18n/t.ts`, for example `src={withBase('/logo.svg')}`. With a custom domain later, set `site` to it in `astro.config.mjs` and remove `base`.
+Write root-relative paths with `withBase()` from `src/i18n/t.ts`, for example `src={withBase('/logo.svg')}`, so they keep working if the site is ever served under a subpath.
 
 ## Where to edit things
 
@@ -29,7 +29,7 @@ The site lives under `/dumbhacks-site/`, so write root-relative paths with `with
 | Scroll story (the "Why DumbHacks?" part) | `story.beats` in both JSON files |
 | Sponsor logos | `sponsors` list at the top of `src/components/Sponsors.astro`, logo files in `public/sponsors/` |
 | Colours, fonts, borders | `src/styles/global.css` |
-| Real domain (for share links) | `site` and `base` in `astro.config.mjs` |
+| Real domain (for share links) | `site` in `astro.config.mjs` |
 
 Both JSON files have the same keys. Change one, change the other.
 
