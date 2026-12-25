@@ -99,11 +99,13 @@ const tagSponsor = sponsors[0];
   /* ---- Sponsor price tag hanging from the top-left of the logo ---- */
   .hero__tag {
     --tag-w: clamp(150px, 15vw, 190px);
-    --string: clamp(56px, 6vw, 84px);
+    /* The string is long on purpose: it runs up to the nav's bottom line, where the hero clips it,
+       so the tag always looks tied to that line, whatever the screen height. */
+    --string: 600px;
     position: absolute;
-    /* wide screens: in the space left of the logo, card level with the letters */
-    right: calc(100% - 14px);
-    top: calc(-1 * var(--string) - 1.5rem);
+    /* wide screens: in the space left of the logo, just touching the D */
+    right: calc(100% - 6px);
+    bottom: -0.25rem;
     width: var(--tag-w);
     z-index: 2;
   }
@@ -245,13 +247,13 @@ const tagSponsor = sponsors[0];
   /* Narrower screens: no room beside the logo, so the tag hangs just above its left end,
      next to the badge, with the string running up behind the nav. */
   @media (max-width: 1100px) {
-    .hero__tag { --tag-w: 132px; --string: 120px; right: auto; left: 0; top: auto; bottom: calc(100% + 0.6rem); }
+    .hero__tag { --tag-w: 132px; right: auto; left: 0; bottom: calc(100% + 0.6rem); }
   }
   /* Phones: the badge fills the row, so the tag gets its own space above it. */
   @media (max-width: 700px) {
     /* positioned from the top of .hero__inner, in room made by its padding */
     .hero__logo { position: static; }
-    .hero__tag { --tag-w: 104px; --string: 28px; left: 0.25rem; top: 0; bottom: auto; }
+    .hero__tag { --tag-w: 104px; left: 0.25rem; bottom: calc(100% - 8.25rem); }
     .hero__inner { padding-top: 9.25rem; }
     .hero__tag-label { font-size: 0.55rem; }
     .hero__tag-card { gap: 0.3rem; padding-inline: 0.55rem; padding-bottom: 0.6rem; }
