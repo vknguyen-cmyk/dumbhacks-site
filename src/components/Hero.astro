@@ -102,25 +102,35 @@ const tagSponsor = sponsors[0];
     /* The string is long on purpose: it runs up to the nav's bottom line, where the hero clips it,
        so the tag always looks tied to that line, whatever the screen height. */
     --string: 600px;
+    /* distance from the top of the card down to the centre of its hole */
+    --hole: calc(var(--tag-w) * 0.1 + 8px);
     position: absolute;
-    /* wide screens: in the space left of the logo, just touching the D */
-    right: calc(100% - 6px);
-    bottom: -0.25rem;
+    /* wide screens: in the space left of the logo, raised and clear of the D */
+    right: calc(100% + 0.75rem);
+    bottom: 2.75rem;
     width: var(--tag-w);
     z-index: 2;
+    /* the whole thing sways like a pendulum from the top of the string */
+    transform-origin: 50% 0;
+    animation: tag-sway 4.6s ease-in-out infinite;
   }
   /* the string the tag hangs from */
   .hero__tag-string {
+    position: relative;
+    z-index: 2;
     display: block;
     width: 2px;
     height: var(--string);
     margin-inline: auto;
     background: var(--black);
   }
+  /* the string ends in the hole; the card turns a little around it, a beat behind the sway */
   .hero__tag-swing {
-    transform-origin: 50% 0;
-    rotate: -8deg;
-    animation: tag-swing 3.2s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--hole));
+    transform-origin: 50% var(--hole);
+    animation: tag-swing 4.6s ease-in-out -1.2s infinite;
     filter: drop-shadow(4px 4px 0 var(--black));
   }
   /* The tag shape: pointed top with a punched hole, drawn with clip-path.
@@ -150,11 +160,11 @@ const tagSponsor = sponsors[0];
   .hero__tag-card::after {
     content: '';
     position: absolute;
-    top: calc(var(--tag-w) * 0.1);
+    top: var(--hole);
     left: 50%;
     width: 12px;
     height: 12px;
-    translate: -50% 0;
+    translate: -50% -50%;
     border-radius: 50%;
     background: var(--yellow);
     border: 2px solid var(--black);
@@ -172,9 +182,13 @@ const tagSponsor = sponsors[0];
   .hero__tag-card img { width: 100%; height: auto; }
   a.hero__tag-card:hover .hero__tag-label { background: var(--yellow); }
 
+  @keyframes tag-sway {
+    0%, 100% { rotate: -0.9deg; }
+    50% { rotate: 0.9deg; }
+  }
   @keyframes tag-swing {
-    0%, 100% { rotate: -8deg; }
-    50% { rotate: -2deg; }
+    0%, 100% { rotate: -4deg; }
+    50% { rotate: 3deg; }
   }
 
   .hero__tagline {
@@ -258,6 +272,7 @@ const tagSponsor = sponsors[0];
     .hero__tag-label { font-size: 0.55rem; }
     .hero__tag-card { gap: 0.3rem; padding-inline: 0.55rem; padding-bottom: 0.6rem; }
     .hero__tag-card::after { width: 9px; height: 9px; }
+    .hero__badge { font-size: 0.66rem; padding: 0.3em 0.7em; letter-spacing: 0.06em; }
     .hero__stats { grid-template-columns: 1fr; }
     .hero__sticker { top: 3.25rem; bottom: auto; right: 0.25rem; rotate: 6deg; font-size: 0.75rem; }
     .hero__inner { margin-top: 1.5rem; }
@@ -265,6 +280,6 @@ const tagSponsor = sponsors[0];
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.hero__apply:hover) { animation: none; }
-    .hero__tag-swing { animation: none; }
+    .hero__tag, .hero__tag-swing { animation: none; }
   }
 </style>
