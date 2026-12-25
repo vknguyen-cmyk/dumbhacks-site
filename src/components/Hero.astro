@@ -19,7 +19,9 @@ const tagSponsor = sponsors[0];
       </h1>
       {tagSponsor && (
         <div class="hero__tag">
-          <span class="hero__tag-string" aria-hidden="true"></span>
+          <svg class="hero__tag-string" viewBox="0 0 24 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M12 0 V430 Q21 515 12 600" />
+          </svg>
           <div class="hero__tag-swing">
             {tagSponsor.href ? (
               <a class="hero__tag-card" href={tagSponsor.href} target="_blank" rel="noopener">
@@ -115,14 +117,22 @@ const tagSponsor = sponsors[0];
     animation: tag-sway 4.6s ease-in-out infinite;
   }
   /* the string the tag hangs from */
+  /* a gently curved string, drawn as an SVG path; the curve sits low, in the part that shows */
   .hero__tag-string {
     position: relative;
     z-index: 2;
     display: block;
-    width: 2px;
+    width: 24px;
     height: var(--string);
     margin-inline: auto;
-    background: var(--black);
+    overflow: visible;
+  }
+  .hero__tag-string path {
+    fill: none;
+    stroke: var(--black);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
   }
   /* the string ends in the hole; the card turns a little around it, a beat behind the sway */
   .hero__tag-swing {
@@ -267,14 +277,15 @@ const tagSponsor = sponsors[0];
   @media (max-width: 700px) {
     /* positioned from the top of .hero__inner, in room made by its padding */
     .hero__logo { position: static; }
-    .hero__tag { --tag-w: 104px; left: 0.25rem; bottom: calc(100% - 8.25rem); }
-    .hero__inner { padding-top: 9.25rem; }
+    .hero { align-items: start; padding-top: 0.75rem; }
+    .hero__tag { --tag-w: 104px; left: 0.25rem; bottom: calc(100% - var(--tag-bottom)); }
+    .hero__inner { --tag-bottom: 7rem; padding-top: calc(var(--tag-bottom) + 0.9rem); margin-top: 0 !important; }
     .hero__tag-label { font-size: 0.55rem; }
     .hero__tag-card { gap: 0.3rem; padding-inline: 0.55rem; padding-bottom: 0.6rem; }
     .hero__tag-card::after { width: 9px; height: 9px; }
     .hero__badge { font-size: 0.66rem; padding: 0.3em 0.7em; letter-spacing: 0.06em; }
     .hero__stats { grid-template-columns: 1fr; }
-    .hero__sticker { top: 3.25rem; bottom: auto; right: 0.25rem; rotate: 6deg; font-size: 0.75rem; }
+    .hero__sticker { top: 2rem; bottom: auto; right: 0.25rem; rotate: 6deg; font-size: 0.75rem; }
     .hero__inner { margin-top: 1.5rem; }
     .hero__tagline br { display: none; }
   }
