@@ -1,9 +1,8 @@
 ---
-// The story: five beats shown together as a bento grid, no scrolling animation.
+// The story: the beats sit side by side in a horizontal carousel, on every screen size.
 // Beats come from `story.beats` in src/i18n/en.json and vi.json: add, remove or reword them there.
 // Each beat has a big `word`, a `text`, and an optional `punch` line shown in bold after the text.
-// The grid is laid out for five beats; with more or fewer, extra cards simply flow on.
-// On phones the cards become a horizontal carousel: swipe, or use the arrow buttons.
+// Swipe or scroll sideways, or use the arrow buttons under the cards.
 import ApplyButton from './ApplyButton.astro';
 import type { Dict } from '../i18n/t';
 interface Props { t: Dict; }
@@ -38,7 +37,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
 </section>
 
 <script>
-  // Phone carousel: the arrow buttons scroll one card at a time; the counter follows swipes too.
+  // Carousel: the arrow buttons scroll one card at a time; the counter follows swipes and scrolling too.
   document.querySelectorAll<HTMLElement>('[data-story]').forEach((section) => {
     const track = section.querySelector<HTMLElement>('[data-story-track]')!;
     const cards = [...track.children] as HTMLElement[];
@@ -48,6 +47,8 @@ const themes = ['black', 'white', 'yellow', 'blue'];
 
     const index = () => {
       const left = track.scrollLeft;
+      // Scrolled all the way: the last card counts as current, even if it can't reach the left edge.
+      if (left >= track.scrollWidth - track.clientWidth - 2) return cards.length - 1;
       let best = 0;
       cards.forEach((c, i) => {
         if (Math.abs(c.offsetLeft - track.offsetLeft - left) < Math.abs(cards[best].offsetLeft - track.offsetLeft - left)) best = i;
@@ -80,6 +81,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
     background: var(--black);
     color: var(--white);
     padding-block: clamp(4rem, 9vw, 7rem);
+    overflow: hidden;
   }
   .story__wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
   .story__eyebrow {
@@ -89,52 +91,42 @@ const themes = ['black', 'white', 'yellow', 'blue'];
     margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
   }
 
-  /* ---- Bento grid: 6 columns on wide screens ----
-     Row 1: 01 wide, 02 narrow. Row 2: 03 narrow, 04 wide. Row 3: 05 full width with the Apply button. */
+  /* ---- Carousel track: one row of cards that scrolls sideways ---- */
   .story__grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: clamp(1rem, 2vw, 1.5rem);
+    --card: min(44%, 540px);
+    --gap: clamp(1rem, 2vw, 1.5rem);
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* room for the cards' offset shadow */
+    padding: 0 8px 8px 0;
   }
+  .story__grid::-webkit-scrollbar { display: none; }
+  /* Empty space after the last card, so every card, the last one included, can scroll to the left edge. */
+  .story__grid::after { content: ''; flex: 0 0 calc(100% - var(--card) - var(--gap)); }
+
   .story__card {
-    grid-column: span 3;
+    /* about two cards and a peek of the next on wide screens */
+    flex: 0 0 var(--card);
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     padding: clamp(1.4rem, 2.6vw, 2.25rem);
     border: 3px solid var(--white);
     box-shadow: 6px 6px 0 var(--blue);
   }
-  .story__card[data-slot='1'] { grid-column: span 4; }
-  .story__card[data-slot='2'] { grid-column: span 2; }
-  .story__card[data-slot='3'] { grid-column: span 2; }
-  .story__card[data-slot='4'] { grid-column: span 4; }
-  .story__card[data-slot='5'] {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: start;
-  }
-  .story__card[data-slot='5'] > .story__num,
-  .story__card[data-slot='5'] > .story__word { grid-column: 1 / -1; }
-  .story__card[data-slot='5'] { grid-template-rows: auto auto auto 1fr; }
-  .story__card[data-slot='5'] > .story__text { grid-column: 1; grid-row: 3 / span 2; }
-  .story__card[data-slot='5'] > .story__punch { grid-column: 2; grid-row: 3; }
-  .story__card[data-slot='5'] > .story__cta { grid-column: 2; grid-row: 4; }
-  .story__card[data-slot='5'] > .story__punch { margin-top: 0; }
-  .story__card[data-slot='5'] > .story__cta { margin-top: 1.25rem; }
 
   .story__num { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.7; }
   .story__word {
-    font-size: clamp(1.5rem, 3.6vw, 3.1rem);
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
     line-height: 1.08;
     color: var(--word);
     margin-block: 0.5rem 1rem;
     overflow-wrap: anywhere;
   }
-  .story__card[data-slot='2'] .story__word,
-  .story__card[data-slot='3'] .story__word { font-size: clamp(1.35rem, 2.5vw, 2.1rem); }
-  .story__card[data-slot='5'] .story__word { font-size: clamp(1.7rem, 5vw, 4.2rem); }
   .story__text { font-size: clamp(0.98rem, 1.25vw, 1.1rem); font-weight: 500; line-height: 1.55; max-width: 60ch; }
   .story__punch {
     margin-top: auto;
@@ -144,9 +136,34 @@ const themes = ['black', 'white', 'yellow', 'blue'];
     max-width: 34ch;
     color: var(--word);
   }
-  .story__card[data-slot='5'] .story__punch { font-size: clamp(1.15rem, 2.2vw, 1.75rem); padding-top: 0; }
   .story__cta { margin-top: 1.5rem; }
-  .story__controls { display: none; }
+
+  /* ---- Arrow buttons and counter ---- */
+  .story__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .story__btn {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    color: var(--black);
+    border: 3px solid var(--yellow);
+    box-shadow: 4px 4px 0 var(--blue);
+    font: 700 1.3rem/1 var(--font-body);
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .story__btn:not(:disabled):hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--blue); }
+  .story__btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--blue); }
+  .story__btn:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  .story__btn:disabled { background: transparent; color: var(--white); border-color: rgb(255 255 255 / 0.35); box-shadow: none; opacity: 0.6; cursor: default; }
+  .story__count { font-weight: 700; letter-spacing: 0.1em; min-width: 4.5ch; text-align: center; }
 
   /* ---- Themes: background, text and keyword colour per card ---- */
   .story__card[data-theme='black'] { background: var(--black); color: var(--white); --word: var(--yellow); }
@@ -161,60 +178,19 @@ const themes = ['black', 'white', 'yellow', 'blue'];
     text-underline-offset: 0.12em;
   }
 
-  /* ---- Medium screens: two columns, 05 still full width ---- */
+  /* ---- Medium screens: a bit more than one card at a time ---- */
   @media (max-width: 960px) {
-    .story__grid { grid-template-columns: repeat(2, 1fr); }
-    .story__card[data-slot] { grid-column: span 1; }
-    .story__card[data-slot='1'],
-    .story__card[data-slot='4'] { grid-column: 1 / -1; }
-    .story__card[data-slot='5'] { grid-column: 1 / -1; }
+    .story__grid { --card: 62%; }
   }
 
-  /* ---- Phones: a horizontal carousel, one card at a time ---- */
+  /* ---- Phones: one card at a time, the next one peeking in from the edge ---- */
   @media (max-width: 640px) {
     .story__grid {
-      display: flex;
       gap: 1rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      /* room for the cards' offset shadow */
-      padding: 0 8px 8px 0;
       margin-right: -1.25rem;
       padding-right: calc(1.25rem + 8px);
+      --card: 86%;
     }
-    .story__grid::-webkit-scrollbar { display: none; }
-    .story__card[data-slot] {
-      flex: 0 0 86%;
-      scroll-snap-align: start;
-      display: flex;
-    }
-    .story__card[data-slot='5'] .story__punch { margin-top: auto; padding-top: 1rem; }
-
-    .story__controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.25rem;
-      margin-top: 1.25rem;
-    }
-    .story__btn {
-      width: 3rem;
-      height: 3rem;
-      display: grid;
-      place-items: center;
-      background: var(--yellow);
-      color: var(--black);
-      border: 3px solid var(--yellow);
-      box-shadow: 4px 4px 0 var(--blue);
-      font: 700 1.3rem/1 var(--font-body);
-      cursor: pointer;
-    }
-    .story__btn:disabled { background: transparent; color: var(--white); border-color: rgb(255 255 255 / 0.35); box-shadow: none; opacity: 0.6; cursor: default; }
-    .story__count { font-weight: 700; letter-spacing: 0.1em; min-width: 4.5ch; text-align: center; }
-  }
-  @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-    .story__grid { scroll-behavior: auto; }
+    .story__grid::after { display: none; }
   }
 </style>
