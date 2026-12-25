@@ -286,6 +286,40 @@
     "title": "Stop being useful for 24 hours.",
     "button": "Apply to DumbHacks"
   },
+  "organizers": {
+    "eyebrow": "Organizers",
+    "title": "The people responsible for this",
+    "people": [
+      {
+        "name": "Duc Anh Tran",
+        "photo": "/organizers/duc-anh.jpg",
+        "photoAlt": "Duc Anh Tran holding the hackathon winner sign, upside down",
+        "bio": "Robotics engineer, STEM educator, and recent winner of the MIT Media Lab × Bangkok Bank AI & Robotics Hackathon 2026. Loves robots, teaching, and building things that nobody asked for. Believes the best ideas sometimes start with a stupid question.",
+        "links": [
+          {
+            "label": "Website",
+            "href": "https://tranducanh.net/"
+          },
+          {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/in/tran-ducanh/"
+          }
+        ]
+      },
+      {
+        "name": "VK Nguyen",
+        "photo": "/organizers/vk.jpg",
+        "photoAlt": "VK Nguyen smiling in front of a college building",
+        "bio": "Philosophy & CS student at Reed College. this is fun i guess.",
+        "links": []
+      }
+    ],
+    "foundersTitle": "Other founding members",
+    "founders": [
+      "Hai My Tran",
+      "Huu Phu Hoang"
+    ]
+  },
   "footer": {
     "line": "A free 24-hour hackathon in Ho Chi Minh City for building stupid things no one needs.",
     "contact": "Contact",

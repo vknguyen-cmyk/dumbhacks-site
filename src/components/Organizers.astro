@@ -1,0 +1,109 @@
+---
+// Organizers and founding members. Text, photos and links come from `organizers` in
+// src/i18n/en.json and vi.json. Photos live in public/organizers/, cropped square (800 × 800).
+import { withBase } from '../i18n/t';
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; }
+const { t } = Astro.props;
+const o = t.organizers;
+---
+<section class="section section--white organizers" id="organizers">
+  <div class="wrap">
+    <p class="eyebrow">{o.eyebrow}</p>
+    <h2 class="section-title">{o.title}</h2>
+
+    <ul class="people">
+      {o.people.map((p) => (
+        <li class="person">
+          <img class="person__photo" src={withBase(p.photo)} alt={p.photoAlt} width="800" height="800" loading="lazy" />
+          <div class="person__body">
+            <h3 class="person__name display">{p.name}</h3>
+            <p class="person__bio">{p.bio}</p>
+            {p.links.length > 0 && (
+              <ul class="person__links">
+                {p.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="founders">
+      <h3 class="founders__title">{o.foundersTitle}</h3>
+      <ul class="founders__list">
+        {o.founders.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+  .person {
+    display: grid;
+    grid-template-columns: clamp(150px, 17vw, 230px) minmax(0, 1fr);
+    align-items: start;
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+  }
+  .person:nth-child(2) { box-shadow: var(--shadow-blue); }
+  /* both photos show as the same square */
+  .person__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-right: var(--border);
+    border-bottom: var(--border);
+  }
+  .person__body { padding: clamp(1.1rem, 2vw, 1.6rem); display: flex; flex-direction: column; align-self: stretch; }
+  .person__name { font-size: clamp(1.25rem, 2.1vw, 1.7rem); margin-bottom: 0.6rem; }
+  .person__bio { font-size: 0.98rem; line-height: 1.55; font-weight: 500; }
+  .person__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 1rem; }
+  .person__links a {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 2px solid var(--black);
+    padding: 0.3em 0.75em;
+    background: var(--yellow);
+  }
+  .person__links a:hover { background: var(--black); color: var(--yellow); }
+
+  .founders {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .founders__title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .founders__list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .founders__list li {
+    border: var(--border);
+    background: var(--yellow);
+    padding: 0.35em 0.9em;
+    font-weight: 700;
+  }
+
+  @media (max-width: 960px) {
+    .people { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .person { grid-template-columns: 1fr; }
+    .person__photo { border-right: 0; }
+  }
+</style>

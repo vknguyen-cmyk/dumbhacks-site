@@ -285,6 +285,40 @@
     "title": "Tạm ngưng làm người có ích trong 24 giờ.",
     "button": "Đăng ký DumbHacks"
   },
+  "organizers": {
+    "eyebrow": "Ban tổ chức",
+    "title": "Những người chịu trách nhiệm cho mớ này",
+    "people": [
+      {
+        "name": "Trần Đức Anh",
+        "photo": "/organizers/duc-anh.jpg",
+        "photoAlt": "Trần Đức Anh cầm bảng giải nhất hackathon, ảnh lộn ngược",
+        "bio": "Kỹ sư robot, nhà giáo dục STEM, và vừa giành chiến thắng tại MIT Media Lab × Bangkok Bank AI & Robotics Hackathon 2026. Mê robot, mê dạy học, và mê làm ra những thứ chẳng ai nhờ. Tin rằng ý tưởng hay nhất đôi khi bắt đầu từ một câu hỏi ngớ ngẩn.",
+        "links": [
+          {
+            "label": "Website",
+            "href": "https://tranducanh.net/"
+          },
+          {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/in/tran-ducanh/"
+          }
+        ]
+      },
+      {
+        "name": "Nguyễn Vĩnh Khang",
+        "photo": "/organizers/vk.jpg",
+        "photoAlt": "Nguyễn Vĩnh Khang cười trước một toà nhà đại học",
+        "bio": "Sinh viên Triết học & Khoa học máy tính tại Reed College. thấy vui thì làm thôi.",
+        "links": []
+      }
+    ],
+    "foundersTitle": "Các thành viên sáng lập khác",
+    "founders": [
+      "Trần Hải My",
+      "Hoàng Hữu Phú"
+    ]
+  },
   "footer": {
     "line": "Hackathon miễn phí 24 giờ tại TP. Hồ Chí Minh để cùng nhau làm ra những thứ ngớ ngẩn chẳng ai mượn.",
     "contact": "Liên hệ",
