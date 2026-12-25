@@ -4,10 +4,8 @@ import { site } from '../config';
 import type { Dict } from '../i18n/t';
 interface Props { t: Dict; }
 const { t } = Astro.props;
-// Add sponsors here: { name, logo: '/sponsors/name.svg', href? }. Logo files go in public/sponsors/.
-const sponsors: { name: string; logo: string; href?: string }[] = [
-  { name: 'TRIVITEC', logo: '/sponsors/trivitec.jpeg' }, // TODO: add href if TRIVITEC has a website to link to
-];
+// The sponsor list lives in src/sponsors.ts.
+import { sponsors } from '../sponsors';
 ---
 <section class="section section--yellow" id="sponsors">
   <div class="wrap">

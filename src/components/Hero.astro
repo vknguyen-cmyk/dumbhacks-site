@@ -2,17 +2,40 @@
 import { withBase } from '../i18n/t';
 import ApplyButton from './ApplyButton.astro';
 import { site } from '../config';
+import { sponsors } from '../sponsors';
 import type { Dict } from '../i18n/t';
 interface Props { t: Dict; }
 const { t } = Astro.props;
 const [line1, line2] = t.hero.tagline.split('\n');
+// The tag hanging from the logo shows the first sponsor in src/sponsors.ts.
+const tagSponsor = sponsors[0];
 ---
 <section class="hero" id="top">
   <div class="hero__inner wrap">
     <p class="hero__badge">{t.hero.badge}</p>
-    <h1 class="hero__title">
-      <img src={withBase('/logo.svg')} alt={t.hero.title} width="2029" height="261" />
-    </h1>
+    <div class="hero__logo">
+      <h1 class="hero__title">
+        <img src={withBase('/logo.svg')} alt={t.hero.title} width="2029" height="261" />
+      </h1>
+      {tagSponsor && (
+        <div class="hero__tag">
+          <span class="hero__tag-string" aria-hidden="true"></span>
+          <div class="hero__tag-swing">
+            {tagSponsor.href ? (
+              <a class="hero__tag-card" href={tagSponsor.href} target="_blank" rel="noopener">
+                <span class="hero__tag-label">{t.hero.sponsorTag}</span>
+                <img src={withBase(tagSponsor.logo)} alt={tagSponsor.name} />
+              </a>
+            ) : (
+              <div class="hero__tag-card">
+                <span class="hero__tag-label">{t.hero.sponsorTag}</span>
+                <img src={withBase(tagSponsor.logo)} alt={tagSponsor.name} />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
     <p class="hero__tagline">{line1}{' '}<br />{line2}</p>
 
     <div class="hero__cta">
@@ -63,10 +86,93 @@ const [line1, line2] = t.hero.tagline.split('\n');
     margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
   }
 
-  .hero__title img {
+  .hero__logo {
+    position: relative;
     width: min(100%, 1000px);
-    height: auto;
     margin-inline: auto;
+  }
+  .hero__title img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- Sponsor price tag hanging from the top-left of the logo ---- */
+  .hero__tag {
+    --tag-w: clamp(150px, 15vw, 190px);
+    --string: clamp(56px, 6vw, 84px);
+    position: absolute;
+    /* wide screens: in the space left of the logo, card level with the letters */
+    right: calc(100% - 14px);
+    top: calc(-1 * var(--string) - 1.5rem);
+    width: var(--tag-w);
+    z-index: 2;
+  }
+  /* the string the tag hangs from */
+  .hero__tag-string {
+    display: block;
+    width: 2px;
+    height: var(--string);
+    margin-inline: auto;
+    background: var(--black);
+  }
+  .hero__tag-swing {
+    transform-origin: 50% 0;
+    rotate: -8deg;
+    animation: tag-swing 3.2s ease-in-out infinite;
+    filter: drop-shadow(4px 4px 0 var(--black));
+  }
+  /* The tag shape: pointed top with a punched hole, drawn with clip-path.
+     A black layer behind a slightly smaller white layer makes the outline. */
+  .hero__tag-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: calc(var(--tag-w) * 0.32) 0.9rem 0.95rem;
+    background: var(--black);
+    color: var(--black);
+    text-decoration: none;
+    clip-path: polygon(50% 0, 100% 22%, 100% 100%, 0 100%, 0 22%);
+  }
+  .hero__tag-card::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--white);
+    clip-path: polygon(50% 0, 100% 22%, 100% 100%, 0 100%, 0 22%);
+    z-index: -1;
+  }
+  .hero__tag-card { isolation: isolate; }
+  /* the punched hole, with the string tied through it */
+  .hero__tag-card::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--tag-w) * 0.1);
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+  }
+  .hero__tag-label {
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 2px dashed var(--black);
+    padding-bottom: 0.35rem;
+    width: 100%;
+    text-align: center;
+  }
+  .hero__tag-card img { width: 100%; height: auto; }
+  a.hero__tag-card:hover .hero__tag-label { background: var(--yellow); }
+
+  @keyframes tag-swing {
+    0%, 100% { rotate: -8deg; }
+    50% { rotate: -2deg; }
   }
 
   .hero__tagline {
@@ -136,13 +242,27 @@ const [line1, line2] = t.hero.tagline.split('\n');
   @media (max-width: 1000px) {
     .hero__stats { grid-template-columns: 1fr 1fr; }
   }
+  /* Narrower screens: no room beside the logo, so the tag hangs just above its left end,
+     next to the badge, with the string running up behind the nav. */
+  @media (max-width: 1100px) {
+    .hero__tag { --tag-w: 132px; --string: 120px; right: auto; left: 0; top: auto; bottom: calc(100% + 0.6rem); }
+  }
+  /* Phones: the badge fills the row, so the tag gets its own space above it. */
   @media (max-width: 700px) {
+    /* positioned from the top of .hero__inner, in room made by its padding */
+    .hero__logo { position: static; }
+    .hero__tag { --tag-w: 104px; --string: 28px; left: 0.25rem; top: 0; bottom: auto; }
+    .hero__inner { padding-top: 9.25rem; }
+    .hero__tag-label { font-size: 0.55rem; }
+    .hero__tag-card { gap: 0.3rem; padding-inline: 0.55rem; padding-bottom: 0.6rem; }
+    .hero__tag-card::after { width: 9px; height: 9px; }
     .hero__stats { grid-template-columns: 1fr; }
-    .hero__sticker { top: auto; bottom: calc(100% + 0.4rem); right: 0.25rem; rotate: 6deg; font-size: 0.75rem; }
+    .hero__sticker { top: 3.25rem; bottom: auto; right: 0.25rem; rotate: 6deg; font-size: 0.75rem; }
     .hero__inner { margin-top: 1.5rem; }
     .hero__tagline br { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.hero__apply:hover) { animation: none; }
+    .hero__tag-swing { animation: none; }
   }
 </style>
