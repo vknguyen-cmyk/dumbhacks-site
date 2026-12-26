@@ -312,12 +312,21 @@
         "photoAlt": "VK Nguyen at a dinner table with bowls of noodles",
         "bio": "Philosophy & CS student at Reed College. this is fun i guess.",
         "links": []
+      },
+      {
+        "name": "Hai My Tran",
+        "photo": "/organizers/hai-my.jpg",
+        "photoAlt": "Hai My Tran smiling, looking through a magnifying glass",
+        "bio": "Studying AI at HCMUT, dreaming of making waves in the global AI scene. Obsessed with one question: How stupid can AI actually get? :))",
+        "links": []
+      },
+      {
+        "name": "Huu Phu Hoang",
+        "photo": "",
+        "photoAlt": "",
+        "bio": "",
+        "links": []
       }
-    ],
-    "foundersTitle": "Other founding members",
-    "founders": [
-      "Hai My Tran",
-      "Huu Phu Hoang"
     ]
   },
   "footer": {

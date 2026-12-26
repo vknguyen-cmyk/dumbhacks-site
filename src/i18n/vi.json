@@ -311,12 +311,21 @@
         "photoAlt": "Nguyễn Vĩnh Khang bên bàn ăn với những tô bún",
         "bio": "Sinh viên Triết học & Khoa học máy tính tại Reed College. Thấy vui thì làm thôi.",
         "links": []
+      },
+      {
+        "name": "Trần Hải My",
+        "photo": "/organizers/hai-my.jpg",
+        "photoAlt": "Trần Hải My cười, nhìn qua kính lúp",
+        "bio": "Sinh viên đang khuấy động ngành AI toàn cầu ở Đại học Bách Khoa, ở đây để xem AI có thể làm ra những thứ vô tri tới mức nào =)))",
+        "links": []
+      },
+      {
+        "name": "Hoàng Hữu Phú",
+        "photo": "",
+        "photoAlt": "",
+        "bio": "",
+        "links": []
       }
-    ],
-    "foundersTitle": "Các thành viên sáng lập khác",
-    "founders": [
-      "Trần Hải My",
-      "Hoàng Hữu Phú"
     ]
   },
   "footer": {
