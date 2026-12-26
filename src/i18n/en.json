@@ -318,9 +318,9 @@
       },
       {
         "name": "Huu Phu Hoang",
-        "photo": "",
-        "photoAlt": "",
-        "bio": "",
+        "photo": "/organizers/huu-phu.jpg",
+        "photoAlt": "Huu Phu Hoang standing on a university campus",
+        "bio": "Data Science student at the University of Science, VNU-HCM. Here to find out who can prove the saying: \"Walk a mile, gain a pile of wisdom. Vibecode a while, make the whole village smile.\"",
         "links": []
       }
     ]
