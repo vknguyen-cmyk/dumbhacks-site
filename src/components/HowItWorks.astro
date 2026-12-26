@@ -1,13 +1,14 @@
 ---
+import CarouselControls from './CarouselControls.astro';
 import type { Dict } from '../i18n/t';
 interface Props { t: Dict; }
 const { t } = Astro.props;
 ---
-<section class="section section--white" id="how">
+<section class="section section--white" id="how" data-carousel>
   <div class="wrap">
     <p class="eyebrow">{t.how.eyebrow}</p>
     <h2 class="section-title">{t.how.title}</h2>
-    <ol class="steps">
+    <ol class="steps" data-carousel-track>
       {t.how.steps.map((s, i) => (
         <li class="step card">
           <span class="step__num display">{i + 1}</span>
@@ -16,6 +17,7 @@ const { t } = Astro.props;
         </li>
       ))}
     </ol>
+    <CarouselControls t={t} count={t.how.steps.length} />
   </div>
 </section>
 
@@ -41,4 +43,22 @@ const { t } = Astro.props;
   .step__title { font-size: 1.15rem; }
   .step p { font-size: 0.98rem; }
   @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
+
+  /* Phones: the steps scroll sideways, one card at a time, with arrow buttons below */
+  @media (max-width: 640px) {
+    .steps {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin-right: -1.25rem;
+      /* room for the tilted cards and their offset shadow */
+      padding: 6px calc(1.25rem + 8px) 12px 4px;
+    }
+    .steps::-webkit-scrollbar { display: none; }
+    .step { flex: 0 0 80%; scroll-snap-align: start; scroll-margin-left: 4px; }
+    .step:hover { transform: none; }
+  }
 </style>

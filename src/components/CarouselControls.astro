@@ -1,0 +1,82 @@
+---
+// Arrow buttons and a "1 / 5" counter for a list that scrolls sideways on phones.
+// Usage: give the section (or any wrapper) `data-carousel`, the scrolling list `data-carousel-track`,
+// and put <CarouselControls t={t} count={items.length} /> inside the same wrapper.
+// The controls only show on phones (max-width: 640px), where the list becomes a carousel.
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; count: number; }
+const { t, count } = Astro.props;
+---
+<div class="carousel-controls">
+  <button type="button" class="carousel-btn" data-carousel-prev aria-label={t.story.prev}>←</button>
+  <span class="carousel-count" aria-live="polite"><span data-carousel-current>1</span> / {count}</span>
+  <button type="button" class="carousel-btn" data-carousel-next aria-label={t.story.next}>→</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const current = root.querySelector<HTMLElement>('[data-carousel-current]');
+    if (!track || !prev || !next || !current) return;
+    const cards = [...track.children] as HTMLElement[];
+
+    const index = () => {
+      const left = track.scrollLeft;
+      // Scrolled all the way: the last card counts as current, even if it can't reach the left edge.
+      if (left >= track.scrollWidth - track.clientWidth - 2) return cards.length - 1;
+      let best = 0;
+      cards.forEach((c, i) => {
+        if (Math.abs(c.offsetLeft - track.offsetLeft - left) < Math.abs(cards[best].offsetLeft - track.offsetLeft - left)) best = i;
+      });
+      return best;
+    };
+    const update = () => {
+      const i = index();
+      current.textContent = String(i + 1);
+      prev.disabled = i === 0;
+      next.disabled = i === cards.length - 1;
+    };
+    const go = (step: number) => {
+      const i = Math.min(Math.max(index() + step, 0), cards.length - 1);
+      track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
+<style>
+  .carousel-controls { display: none; }
+  @media (max-width: 640px) {
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+  }
+  .carousel-btn {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    background: var(--black);
+    color: var(--yellow);
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0 var(--blue);
+    font: 700 1.3rem/1 var(--font-body);
+    cursor: pointer;
+  }
+  .carousel-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .carousel-btn:disabled { background: transparent; color: var(--black); border-color: rgb(0 0 0 / 0.3); box-shadow: none; opacity: 0.5; cursor: default; }
+  .carousel-count { font-weight: 700; letter-spacing: 0.1em; min-width: 4.5ch; text-align: center; }
+</style>
