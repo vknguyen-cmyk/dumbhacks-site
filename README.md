@@ -43,7 +43,7 @@ Each beat in `story.beats` is one screen: a big `word` and a short `text`. While
 Everything marked TBA / "Sẽ công bố" or "Placeholder" / "Nội dung tạm":
 
 - Devpost link (the rules mention Devpost)
-- Social links (`socials` in `src/config.ts`)
+- TikTok link (`socials` in `src/config.ts`)
 - TRIVITEC's website link, if the logo should link somewhere (`src/components/Sponsors.astro`)
 
 ## Design

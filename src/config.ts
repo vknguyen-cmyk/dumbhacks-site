@@ -11,8 +11,8 @@ export const site = {
   // Contact phone: `display` is what people see, `tel` is the number the link dials (no spaces, no leading 0 after +84).
   phone: { display: '+84 79 565 3939', tel: '+84795653939' },
   socials: [
-    { label: 'Instagram', href: '#' }, // TODO
-    { label: 'Facebook', href: '#' }, // TODO
+    { label: 'Instagram', href: 'https://www.instagram.com/dumb.hacks/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/dumbhacks/' },
     { label: 'TikTok', href: '#' }, // TODO
   ],
 };
