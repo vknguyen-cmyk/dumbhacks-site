@@ -2,6 +2,9 @@
 export const site = {
   // Registration form. Every Apply button on the site uses it.
   formUrl: 'https://forms.gle/QMj9ULU5kGzzp5wm6',
+  // When applications close (Vietnam time). Drives the countdown in the hero.
+  // The written date is `hero.deadline` in src/i18n/*.json: change both together.
+  deadline: '2027-01-10T23:59:00+07:00',
   // Google Maps search for the venue, used by the map link under Where in the hero.
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=To%C3%A0%20nh%C3%A0%20L%C3%AA%20%C4%90%C3%ACnh%2C%2011%20Bis%20Nguy%E1%BB%85n%20Gia%20Thi%E1%BB%81u%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh',
   email: 'vk@dumbhacks.org',

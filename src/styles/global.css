@@ -14,7 +14,10 @@
   --radius: 0;
   --wrap: 1200px;
   --nav-h: 68px;
+  --heading-lh: 1.12;
 }
+/* Vietnamese capitals carry marks above and below, so lines need more room */
+:root:lang(vi) { --heading-lh: 1.45; }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
@@ -39,14 +42,14 @@ ul, ol { list-style: none; }
 h1, h2, h3, .display {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.12; /* room for stacked Vietnamese marks on capitals */
+  line-height: var(--heading-lh);
   letter-spacing: 0;
   text-wrap: balance;
 }
 
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
 
-.section { padding-block: clamp(4rem, 10vw, 8rem); }
+.section { padding-block: clamp(2.75rem, 5vw, 4rem); }
 .section--white { background: var(--white); }
 .section--black { background: var(--black); color: var(--white); }
 .section--yellow { background: var(--yellow); }
@@ -93,4 +96,6 @@ h1, h2, h3, .display {
 }
 .skip-link:focus { top: 1rem; }
 
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+/* black ring on light backgrounds, blue on black ones */
+:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+:is(.section--black, .story, .final) :focus-visible { outline-color: var(--blue); }

@@ -37,11 +37,15 @@ const { t, locale } = Astro.props;
   .footer__brand p { max-width: 40ch; }
   h3 { font-size: 0.85rem; font-family: var(--font-body); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
   .footer a { font-weight: 600; }
-  .footer a:hover { color: var(--blue); }
+  .footer a:hover { background: var(--black); color: var(--yellow); }
   .footer__bottom {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--black);
     font-size: 0.9rem;
   }
-  @media (max-width: 700px) { .footer__inner { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    .footer__inner { grid-template-columns: 1fr; }
+    .footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+    .footer__bottom :global(.lang) { min-width: 44px; height: 44px; }
+  }
 </style>

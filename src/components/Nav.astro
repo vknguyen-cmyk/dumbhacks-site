@@ -21,9 +21,14 @@ const links = [
     <a class="nav__logo" href={pathFor(locale)} aria-label="DumbHacks">
       <img src={withBase('/logo.svg')} alt="" width="187" height="24" />
     </a>
-    <nav aria-label="Main">
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="site-menu" aria-label={t.nav.menu} data-menu-button>
+      <span class="nav__bars" aria-hidden="true"></span>
+    </button>
+    <nav id="site-menu" aria-label="Main" data-menu>
       <ul class="nav__links">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {/* only on the smallest phones, where the switch doesn't fit in the bar */}
+        <li class="nav__lang"><LangSwitch locale={locale} label={t.nav.switchLabel} /></li>
       </ul>
     </nav>
     <div class="nav__actions">
@@ -32,6 +37,28 @@ const links = [
     </div>
   </div>
 </header>
+
+<script>
+  // Phone menu: opens under the bar; closes on a link, a tap outside, or Esc.
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (button && menu) {
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    const set = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+    };
+    button.addEventListener('click', () => set(!isOpen()));
+    menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node;
+      if (isOpen() && !menu.contains(target) && !button.contains(target)) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) { set(false); button.focus(); }
+    });
+  }
+</script>
 
 <style>
   .nav {
@@ -65,9 +92,67 @@ const links = [
   .nav__actions { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
   nav + .nav__actions { margin-left: 0; }
 
+  .nav__menu, .nav__lang { display: none; }
+
   @media (max-width: 1080px) {
-    nav { display: none; }
+    .nav__inner { gap: 0.5rem; }
     .nav__logo img { height: 18px; }
-    .nav__actions { margin-left: auto !important; }
+    .nav__actions { gap: 0.5rem; margin-left: auto !important; }
+    .nav__actions :global(.lang), .nav__actions :global(.apply) { height: 44px; }
+
+    .nav__menu {
+      order: 3;
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      color: var(--black);
+      cursor: pointer;
+    }
+    /* three bars that become an X when open */
+    .nav__bars, .nav__bars::before, .nav__bars::after {
+      display: block;
+      width: 20px;
+      height: 3px;
+      background: currentColor;
+      transition: rotate 0.15s, translate 0.15s;
+    }
+    .nav__bars { position: relative; }
+    .nav__bars::before, .nav__bars::after { content: ''; position: absolute; left: 0; }
+    .nav__bars::before { top: -7px; }
+    .nav__bars::after { top: 7px; }
+    .nav__menu[aria-expanded='true'] { background: var(--black); color: var(--yellow); }
+    .nav__menu[aria-expanded='true'] .nav__bars { background: transparent; }
+    .nav__menu[aria-expanded='true'] .nav__bars::before { background: var(--yellow); translate: 0 7px; rotate: 45deg; }
+    .nav__menu[aria-expanded='true'] .nav__bars::after { background: var(--yellow); translate: 0 -7px; rotate: -45deg; }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100svh - var(--nav-h));
+      overflow-y: auto;
+      background: var(--yellow);
+      border-block: var(--border);
+    }
+    nav.is-open { display: block; }
+    .nav__links { flex-direction: column; gap: 0; padding: 0.25rem 1.25rem 0.75rem; }
+    .nav__links li + li { border-top: 2px solid rgb(0 0 0 / 0.15); }
+    .nav__links li > a:not([data-lang-switch]) { display: flex; align-items: center; min-height: 50px; padding: 0; font-size: 1.1rem; font-weight: 700; }
   }
+  @media (max-width: 480px) {
+    .nav__actions :global(.apply svg) { display: none; }
+    .nav__logo img { height: 15px; }
+  }
+  @media (max-width: 345px) {
+    .nav__actions :global(.lang) { display: none; }
+    .nav__lang { display: block; padding-top: 0.75rem; }
+    .nav__lang :global(.lang) { height: 44px; min-width: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nav__bars, .nav__bars::before, .nav__bars::after { transition: none; } }
 </style>

@@ -1,0 +1,46 @@
+---
+// One-line countdown to the application deadline (`deadline` in src/config.ts):
+// "Closes in 13 days 03:47:29 · Jan 10, 11:59 PM". Without JavaScript it is just the written date,
+// and once the deadline passes it becomes the "closed" message.
+import { site } from '../config';
+import type { Dict } from '../i18n/t';
+interface Props { t: Dict; }
+const { t } = Astro.props;
+const c = t.hero.countdown;
+---
+<p
+  class="countdown"
+  data-countdown={site.deadline}
+  data-prefix={c.prefix}
+  data-day={c.day}
+  data-days={c.days}
+  data-closed={c.closed}
+><span data-countdown-text>{c.label}</span> <span class="countdown__date">· {t.hero.deadline}</span></p>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((root) => {
+    const { countdown, prefix, day, days, closed } = root.dataset;
+    const end = new Date(countdown!).getTime();
+    const text = root.querySelector<HTMLElement>('[data-countdown-text]')!;
+    const two = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      const left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(timer);
+        root.textContent = closed!;
+        return;
+      }
+      const d = Math.floor(left / 86400);
+      const clock = [Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60].map(two).join(':');
+      text.textContent = [prefix, d > 0 && `${d} ${d === 1 ? day : days}`, clock].filter(Boolean).join(' ');
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+  });
+</script>
+
+<style>
+  .countdown { margin-top: 1.3rem; font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .countdown span { white-space: nowrap; }
+  @media (max-width: 700px) { .countdown { font-size: 0.86rem; } }
+</style>

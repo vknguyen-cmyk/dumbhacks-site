@@ -11,7 +11,14 @@ const { t } = Astro.props;
       {t.rules.items.map((r, i) => (
         <li class="rule">
           <span class="rule__num display">{String(i + 1).padStart(2, '0')}</span>
-          <p>
+          {/* Rules with a `short` title open on tap on phones; wider screens always show the full text. */}
+          {'short' in r && r.short && (
+            <details class="rule__more">
+              <summary>{r.short}<span class="rule__icon" aria-hidden="true"></span></summary>
+              <p>{r.lead} {r.text}</p>
+            </details>
+          )}
+          <p class:list={['rule__full', { 'rule__full--wide': 'short' in r && r.short }]}>
             {r.lead && <strong>{r.lead}</strong>}
             {r.lead && r.text && ' '}
             {r.text}
@@ -40,8 +47,33 @@ const { t } = Astro.props;
   }
   .rule__num { color: var(--blue); font-size: 1.6rem; }
   .rule strong { color: var(--yellow); font-weight: 700; }
-  @media (max-width: 500px) {
-    .rules { grid-template-columns: 1fr; }
-    .rule { grid-template-columns: 2.75rem 1fr; font-size: 1rem; }
+  .rule__more { display: none; }
+  @media (max-width: 960px) { .rules { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .rule { grid-template-columns: 2.25rem 1fr; gap: 0.75rem; padding-block: 0.8rem; font-size: 1rem; }
+    .rule__num { font-size: 1.25rem; }
+    .rule__more { display: block; }
+    .rule__full--wide { display: none; }
+    .rule__more summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block: -0.8rem;
+      padding-block: 0.8rem;
+      list-style: none;
+      cursor: pointer;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+    .rule__more summary::-webkit-details-marker { display: none; }
+    .rule__more p { padding-top: 1rem; }
+    .rule__icon { position: relative; flex: none; width: 16px; height: 16px; }
+    .rule__icon::before, .rule__icon::after {
+      content: ''; position: absolute; left: 0; top: 50%;
+      width: 100%; height: 3px; background: currentColor; translate: 0 -50%;
+    }
+    .rule__icon::after { rotate: 90deg; }
+    .rule__more[open] .rule__icon::after { rotate: 0deg; }
   }
 </style>

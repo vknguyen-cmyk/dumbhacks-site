@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../i18n/t';
 import ApplyButton from './ApplyButton.astro';
+import Countdown from './Countdown.astro';
 import { site } from '../config';
 import { sponsors } from '../sponsors';
 import type { Dict } from '../i18n/t';
@@ -42,7 +43,7 @@ const tagSponsor = sponsors[0];
 
     <div class="hero__cta">
       <ApplyButton label={t.hero.apply} size="xl" class="hero__apply" />
-      <p class="hero__deadline">{t.hero.deadline}</p>
+      <Countdown t={t} />
     </div>
 
     <ul class="hero__stats">
@@ -58,7 +59,7 @@ const tagSponsor = sponsors[0];
       ))}
     </ul>
 
-    <span class="hero__sticker" aria-hidden="true">{t.hero.sticker}</span>
+    <span class="hero__sticker">{t.hero.sticker}</span>
   </div>
 </section>
 
@@ -68,13 +69,18 @@ const tagSponsor = sponsors[0];
     min-height: calc(100svh - var(--nav-h));
     display: grid;
     align-items: center;
-    padding-block: clamp(3rem, 8vw, 6rem);
+    padding-block: clamp(2.5rem, 4.5vw, 4rem);
     overflow: hidden;
     background:
       radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.18) 1px, transparent 0) 0 0 / 22px 22px,
       var(--yellow);
   }
-  .hero__inner { position: relative; text-align: center; }
+  .hero__inner {
+    position: relative;
+    text-align: center;
+    /* width of the sponsor tag that hangs left of the logo */
+    --tag-w: clamp(160px, 13.5vw, 190px);
+  }
 
   .hero__badge {
     display: inline-block;
@@ -85,12 +91,13 @@ const tagSponsor = sponsors[0];
     font-size: 0.85rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
   }
 
   .hero__logo {
     position: relative;
-    width: min(100%, 1000px);
+    /* always centred; narrows a little when needed so the tag fits beside it */
+    width: min(100%, 1000px, 100vw - 2 * (var(--tag-w) + 1.75rem));
     margin-inline: auto;
   }
   .hero__title img {
@@ -100,16 +107,15 @@ const tagSponsor = sponsors[0];
 
   /* ---- Sponsor price tag hanging from the top-left of the logo ---- */
   .hero__tag {
-    --tag-w: clamp(150px, 15vw, 190px);
     /* The string is long on purpose: it runs up to the nav's bottom line, where the hero clips it,
        so the tag always looks tied to that line, whatever the screen height. */
     --string: 600px;
     /* distance from the top of the card down to the centre of its hole */
     --hole: calc(var(--tag-w) * 0.1 + 8px);
     position: absolute;
-    /* wide screens: in the space left of the logo, raised and clear of the D */
+    /* wide screens: in the space left of the logo, clear of the D */
     right: calc(100% + 0.75rem);
-    bottom: 2.75rem;
+    bottom: 1.5rem;
     width: var(--tag-w);
     z-index: 2;
     /* the whole thing sways like a pendulum from the top of the string */
@@ -181,8 +187,9 @@ const tagSponsor = sponsors[0];
   }
   .hero__tag-label {
     font-weight: 700;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    font-size: clamp(0.62rem, 1vw, 0.75rem);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
     text-transform: uppercase;
     border-bottom: 2px dashed var(--black);
     padding-bottom: 0.35rem;
@@ -205,12 +212,11 @@ const tagSponsor = sponsors[0];
     font-weight: 500;
     font-size: clamp(1.3rem, 3.2vw, 2.3rem);
     line-height: 1.2;
-    margin-top: clamp(1.25rem, 3vw, 2rem);
+    margin-top: clamp(1rem, 2vw, 1.5rem);
     text-wrap: balance;
   }
 
-  .hero__cta { margin-top: clamp(2rem, 5vw, 3rem); }
-  .hero__deadline { margin-top: 1.1rem; font-weight: 600; font-size: 0.95rem; }
+  .hero__cta { margin-top: clamp(1.75rem, 3vw, 2.25rem); }
 
   :global(.hero__apply:hover) { animation: wiggle 0.4s ease; }
   @keyframes wiggle {
@@ -224,7 +230,7 @@ const tagSponsor = sponsors[0];
     grid-template-columns: 1fr 1.5fr 0.8fr 1.1fr;
     gap: 1rem;
     max-width: 1120px;
-    margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+    margin: clamp(1.75rem, 3vw, 2.75rem) auto 0;
   }
   .hero__stat {
     display: flex;
@@ -246,6 +252,9 @@ const tagSponsor = sponsors[0];
   .hero__stat-value { font-size: clamp(1rem, 1.7vw, 1.25rem); }
   .hero__stat-detail { font-size: 0.85rem; font-weight: 500; line-height: 1.35; margin-top: 0.2rem; }
   .hero__stat-link { font-size: 0.85rem; font-weight: 700; margin-top: 0.35rem; text-underline-offset: 3px; }
+  /* bigger tap area without changing the layout */
+  .hero__stat-link { position: relative; align-self: flex-start; }
+  .hero__stat-link::after { content: ''; position: absolute; inset: -12px -8px; }
   .hero__stat-link:hover { background: var(--yellow); }
   .hero__stat:last-child { background: var(--blue); }
   .hero__stat:last-child .hero__stat-label { color: var(--black); }
@@ -269,25 +278,39 @@ const tagSponsor = sponsors[0];
     .hero__stats { grid-template-columns: 1fr 1fr; }
   }
   /* Narrower screens: no room beside the logo, so the tag hangs just above its left end,
-     next to the badge, with the string running up behind the nav. */
+     next to the badge; the extra top padding keeps it clear of the nav. */
   @media (max-width: 1100px) {
-    .hero__tag { --tag-w: 132px; right: auto; left: 0; bottom: calc(100% + 0.6rem); }
+    .hero { padding-top: 8rem; }
+    .hero__inner { --tag-w: 132px; }
+    .hero__logo { width: 100%; }
+    .hero__tag { right: auto; left: 0; bottom: calc(100% + 0.6rem); }
   }
   /* Phones: the badge fills the row, so the tag gets its own space above it. */
   @media (max-width: 700px) {
     /* positioned from the top of .hero__inner, in room made by its padding */
     .hero__logo { position: static; }
     .hero { align-items: start; padding-top: 0.75rem; }
-    .hero__tag { --tag-w: 104px; left: 0.25rem; bottom: calc(100% - var(--tag-bottom)); }
-    .hero__inner { --tag-bottom: 7rem; padding-top: calc(var(--tag-bottom) + 0.9rem); margin-top: 0 !important; }
-    .hero__tag-label { font-size: 0.55rem; }
+    .hero__tag { left: 0.25rem; bottom: calc(100% - var(--tag-bottom)); }
+    .hero__inner { --tag-w: 122px; --tag-bottom: 10.25rem; padding-top: calc(var(--tag-bottom) + 0.9rem); margin-top: 0 !important; }
     .hero__tag-card { gap: 0.3rem; padding-inline: 0.55rem; padding-bottom: 0.6rem; }
     .hero__tag-card::after { width: 9px; height: 9px; }
+    .hero__tag-label { font-size: 0.58rem; letter-spacing: 0.02em; }
     .hero__badge { font-size: 0.66rem; padding: 0.3em 0.7em; letter-spacing: 0.06em; }
-    .hero__stats { grid-template-columns: 1fr; }
+    /* date and cost side by side, then the prize, then the address */
+    .hero__stats { grid-template-columns: 1.6fr 1fr; gap: 0.7rem; }
+    .hero__stat { padding: 0.55rem 0.75rem; box-shadow: 4px 4px 0 var(--black); }
+    .hero__stat:nth-child(1) { order: 1; }
+    .hero__stat:nth-child(3) { order: 2; }
+    .hero__stat:nth-child(4) { order: 3; grid-column: 1 / -1; }
+    .hero__stat:nth-child(2) { order: 4; grid-column: 1 / -1; }
+    .hero__stat:nth-child(4) .hero__stat-value { font-size: 1.5rem; }
     .hero__sticker { top: 2rem; bottom: auto; right: 0.25rem; rotate: 6deg; font-size: 0.75rem; }
     .hero__inner { margin-top: 1.5rem; }
     .hero__tagline br { display: none; }
+  }
+  /* the smallest phones: keep the sticker off the sponsor tag */
+  @media (max-width: 345px) {
+    .hero__sticker { font-size: 0.6rem; right: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.hero__apply:hover) { animation: none; }

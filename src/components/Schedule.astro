@@ -58,7 +58,7 @@ const { t } = Astro.props;
   .timeline li:last-child { border-bottom: 0; }
   .time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .timeline li.is-key { background: var(--yellow); border-bottom-color: transparent; font-weight: 700; }
-  .timeline li.is-key .what::after { content: ' ★'; color: var(--blue); }
+  .timeline li.is-key .what::after { content: ' ★'; }
   @media (max-width: 500px) {
     .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
   }

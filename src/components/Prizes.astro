@@ -39,10 +39,10 @@ const { t } = Astro.props;
   .total {
     display: flex;
     flex-direction: column;
-    background: var(--yellow);
+    background: var(--blue);
     color: var(--black);
     padding: 1rem 1.5rem;
-    box-shadow: 6px 6px 0 var(--blue);
+    box-shadow: 6px 6px 0 var(--white);
     rotate: -2deg;
   }
   .total__label { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -88,7 +88,17 @@ const { t } = Astro.props;
     .prize:nth-child(1) { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
-    .prizes { grid-template-columns: 1fr; }
+    /* phones: first prize big, the other four in a 2x2 grid */
+    .prizes { gap: 0.9rem; }
+    .prize { padding: 1rem 0.8rem; box-shadow: 4px 4px 0 var(--blue); min-width: 0; }
+    .prize--hl { padding: 1.1rem 1.25rem; }
+    .prize:not(.prize--hl) .prize__name { font-size: 0.95rem; }
+    .prize:not(.prize--hl) .prize__value { font-size: clamp(0.8rem, 3.8vw, 1.3rem); white-space: nowrap; }
+    .prize:not(.prize--hl) .prize__text { font-size: 0.88rem; line-height: 1.4; }
     .total { rotate: 0deg; }
+  }
+  /* the smallest phones: the amounts don't fit two across */
+  @media (max-width: 345px) {
+    .prizes { grid-template-columns: 1fr; }
   }
 </style>

@@ -80,7 +80,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
   .story {
     background: var(--black);
     color: var(--white);
-    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 9vw, 7rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
     overflow: hidden;
   }
   .story__wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
@@ -88,7 +88,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
     font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(1.4rem, 3.2vw, 2.6rem);
-    line-height: 1.12;
+    line-height: var(--heading-lh);
     max-width: 28ch;
     margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
   }
@@ -124,7 +124,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
   .story__num { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.7; }
   .story__word {
     font-size: clamp(1.5rem, 3vw, 2.6rem);
-    line-height: 1.08;
+    line-height: var(--heading-lh);
     color: var(--word);
     margin-block: 0.5rem 1rem;
     overflow-wrap: anywhere;
@@ -134,7 +134,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
     margin-top: auto;
     padding-top: 1rem;
     font-size: clamp(1rem, 1.6vw, 1.3rem);
-    line-height: 1.25;
+    line-height: max(1.25, var(--heading-lh));
     max-width: 34ch;
     color: var(--word);
   }
@@ -169,16 +169,19 @@ const themes = ['black', 'white', 'yellow', 'blue'];
 
   /* ---- Themes: background, text and keyword colour per card ---- */
   .story__card[data-theme='black'] { background: var(--black); color: var(--white); --word: var(--yellow); }
-  .story__card[data-theme='white'] { background: var(--white); color: var(--black); --word: var(--blue); border-color: var(--white); }
+  .story__card[data-theme='white'] { background: var(--white); color: var(--black); --word: var(--black); border-color: var(--white); }
   .story__card[data-theme='yellow'] { background: var(--yellow); color: var(--black); --word: var(--black); border-color: var(--yellow); }
-  .story__card[data-theme='blue'] { background: var(--blue); color: var(--black); --word: var(--white); border-color: var(--blue); box-shadow: 6px 6px 0 var(--yellow); }
+  .story__card[data-theme='blue'] { background: var(--blue); color: var(--black); --word: var(--black); border-color: var(--blue); box-shadow: 6px 6px 0 var(--yellow); }
   .story__card[data-theme='blue'] .story__punch { color: var(--black); }
-  .story__card[data-theme='yellow'] .story__word {
+  /* blue and white are too faint as letters on light cards, so they underline black words instead */
+  .story__card:not([data-theme='black']) .story__word {
     text-decoration: underline;
     text-decoration-color: var(--blue);
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.12em;
   }
+
+  .story__card[data-theme='blue'] .story__word { text-decoration-color: var(--white); }
 
   /* ---- Medium screens: a bit more than one card at a time ---- */
   @media (max-width: 960px) {

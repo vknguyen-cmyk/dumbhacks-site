@@ -6,26 +6,78 @@ interface Props { t: Dict; }
 const { t } = Astro.props;
 // The sponsor list lives in src/sponsors.ts.
 import { sponsors } from '../sponsors';
+const [main, ...others] = sponsors;
 ---
 <section class="section section--yellow" id="sponsors">
   <div class="wrap">
     <p class="eyebrow">{t.sponsors.eyebrow}</p>
     <h2 class="section-title">{t.sponsors.title}</h2>
-    <ul class="logos">
-      {sponsors.map((s) => (
+    {/* The first sponsor is the main one: logo with a thank-you beside it (text in `sponsors.main`). */}
+    {main && (
+      <div class="main">
+        <div class="main__logo">
+          {main.href
+            ? <a href={main.href} target="_blank" rel="noopener"><img src={withBase(main.logo)} alt={main.name} /></a>
+            : <img src={withBase(main.logo)} alt={main.name} />}
+        </div>
+        <div class="main__text">
+          <p class="main__label">{t.sponsors.main.label}</p>
+          <h3 class="main__thanks">{t.sponsors.main.thanks}</h3>
+          <p>{t.sponsors.main.about}</p>
+          <p>{t.sponsors.main.why}</p>
+        </div>
+      </div>
+    )}
+    {others.length > 0 && <ul class="logos">
+      {others.map((s) => (
         <li class="logo">
           {s.href
             ? <a href={s.href} target="_blank" rel="noopener"><img src={withBase(s.logo)} alt={s.name} /></a>
             : <img src={withBase(s.logo)} alt={s.name} />}
         </li>
       ))}
-    </ul>
+    </ul>}
     <p class="become-wrap"><a class="become" href={`mailto:${site.email}?subject=DumbHacks%20sponsorship`}>{t.sponsors.become} →</a></p>
   </div>
 </section>
 
 <style>
-  .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow-blue);
+  }
+  .main__logo { display: grid; place-items: center; padding: clamp(1rem, 3vw, 2rem); }
+  .main__logo img { display: block; width: 100%; max-width: 400px; height: auto; }
+  .main__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    align-self: stretch;
+    justify-content: center;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-left: var(--border);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .main__label {
+    background: var(--blue);
+    padding: 0.2em 0.7em;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .main__thanks { font-size: clamp(1.4rem, 2.8vw, 2.1rem); }
+  @media (max-width: 760px) {
+    .main { grid-template-columns: 1fr; }
+    .main__text { border-left: 0; border-top: var(--border); font-size: 1rem; }
+  }
+  .logos { margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
   .logo {
     flex: 0 1 560px;
     display: grid; place-items: center;
@@ -33,9 +85,9 @@ import { sponsors } from '../sponsors';
     background: var(--white);
     border: var(--border);
     box-shadow: var(--shadow-blue);
-    padding: clamp(1.5rem, 4vw, 2.5rem);
+    padding: clamp(0.75rem, 2vw, 1.25rem);
   }
-  .logo img { width: 100%; height: auto; max-height: 120px; object-fit: contain; }
+  .logo img { width: 100%; height: auto; max-height: 220px; object-fit: contain; }
   .become-wrap { text-align: center; }
   .become {
     display: inline-block;
@@ -45,5 +97,7 @@ import { sponsors } from '../sponsors';
     text-decoration-thickness: 3px;
     text-underline-offset: 4px;
   }
+  .become { position: relative; }
+  .become::after { content: ''; position: absolute; inset: -10px; }
   .become:hover { color: var(--blue); background: var(--black); text-decoration: none; padding-inline: 0.3em; }
 </style>

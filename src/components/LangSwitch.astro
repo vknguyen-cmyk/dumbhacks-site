@@ -11,10 +11,14 @@ const other: Locale = locale === 'en' ? 'vi' : 'en';
 </a>
 
 <script>
-  // Keep the reader at the same section when switching language.
+  // Keep the reader at the same section when switching language: the one now in view.
   document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) => {
     a.addEventListener('click', () => {
-      if (location.hash) a.href = a.pathname + location.hash;
+      const line = window.innerHeight * 0.4;
+      const current = [...document.querySelectorAll<HTMLElement>('main > section[id]')]
+        .filter((s) => s.getBoundingClientRect().top <= line)
+        .pop();
+      a.href = a.pathname + (current && current.id !== 'top' ? `#${current.id}` : '');
     });
   });
 </script>

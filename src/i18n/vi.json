@@ -11,6 +11,7 @@
     "rules": "Luật chơi",
     "faq": "Hỏi đáp",
     "apply": "Đăng ký",
+    "menu": "Menu",
     "switchLabel": "English",
     "skip": "Đến nội dung chính"
   },
@@ -38,10 +39,17 @@
         "value": "15.000.000 VNĐ"
       }
     ],
+    "countdown": {
+      "label": "Hạn đăng ký",
+      "prefix": "Đóng đơn sau",
+      "day": "ngày",
+      "days": "ngày",
+      "closed": "Đã đóng cổng đăng ký."
+    },
     "apply": "Đăng ký ngay",
-    "deadline": "Hạn đăng ký: 23:59 ngày 10/01/2027",
+    "deadline": "23:59 ngày 10/01",
     "sticker": "100% không giới hạn",
-    "sponsorTag": "Tài trợ bởi"
+    "sponsorTag": "Nhà tài trợ chính"
   },
   "marquee": [
     "Sáng tạo",
@@ -100,7 +108,7 @@
       },
       {
         "title": "Lập team",
-        "text": "Kéo hội bạn thân đi cùng hoặc bắt đại một người lạ ngay tại chỗ. Team từ 2 đến 4 người."
+        "text": "Kéo hội bạn thân đi cùng, bắt đại một người lạ ngay tại chỗ, hoặc solo luôn. Tối đa 4 người/team."
       },
       {
         "title": "Build",
@@ -232,18 +240,13 @@
       }
     ]
   },
-  "cta": {
-    "title": "Sẵn sàng làm một thứ ngớ ngẩn chưa?",
-    "text": "Đã mở cổng đăng ký. Miễn phí hoàn toàn, không vui không lấy tiền (tại có thu đâu mà lấy).",
-    "button": "Đăng ký ngay"
-  },
   "faq": {
     "eyebrow": "Hỏi đáp",
     "title": "Hỏi nhanh đáp đại (có thể cũng vô tri không kém)",
     "items": [
       {
         "q": "Ai được tham gia?",
-        "a": "Sinh viên đại học thuộc mọi chuyên ngành."
+        "a": "Ai cũng được! Học sinh cấp 3, sinh viên hay người đã đi làm, trường nào, ngành nào, nghề nào cũng chơi tuốt."
       },
       {
         "q": "Tham gia tốn bao nhiêu tiền?",
@@ -254,8 +257,12 @@
         "a": "Phòng 706, tầng 7, Toà nhà Lê Đình, 11 Bis Nguyễn Gia Thiều, P. Xuân Hoà, TP. Hồ Chí Minh."
       },
       {
+        "q": "Có được ở lại qua đêm không?",
+        "a": "Không nha. Tối thứ Sáu ai về nhà nấy, sáng thứ Bảy quay lại."
+      },
+      {
         "q": "Mình có cần biết code không?",
-        "a": "Không hẳn. Người mới biết chút ít về code vẫn tham gia được, và thoải mái dùng AI để code."
+        "a": "Không cần! Chưa code bao giờ cũng được, miễn là biết vibe code. Thích thì làm phần cứng vô dụng cũng chơi luôn."
       },
       {
         "q": "Một team tối đa mấy người?",
@@ -275,6 +282,12 @@
   "sponsors": {
     "eyebrow": "Nhà tài trợ",
     "title": "Những đối tác chịu chơi tới bến",
+    "main": {
+      "label": "Nhà tài trợ chính",
+      "thanks": "Cảm ơn TRIVITEC!",
+      "about": "TRIVITEC hoạt động trong lĩnh vực công nghệ, giáo dục và sáng tạo.",
+      "why": "Tụi mình trân trọng cảm ơn TRIVITEC đã đồng hành cùng DumbHacks và tiếp sức cho những ý tưởng vô tri nhất."
+    },
     "become": "Trở thành nhà tài trợ"
   },
   "final": {
@@ -289,7 +302,7 @@
         "name": "Trần Đức Anh",
         "photo": "/organizers/duc-anh.jpg",
         "photoAlt": "Trần Đức Anh cầm bảng giải nhất hackathon, ảnh lộn ngược",
-        "bio": "Kỹ sư robot, nhà giáo dục STEM, và vừa giành chiến thắng tại MIT Media Lab × Bangkok Bank AI & Robotics Hackathon 2026. Mê robot, mê dạy học, và mê làm ra những thứ chẳng ai nhờ. Tin rằng ý tưởng hay nhất đôi khi bắt đầu từ một câu hỏi ngớ ngẩn.",
+        "bio": "Làm robot, dạy STEM. Đi thi hackathon MIT Media Lab × Bangkok Bank, hên sao thắng. Giờ bày ra cái này :)))))))",
         "links": [
           {
             "label": "Website",
@@ -339,6 +352,7 @@
         "text": "Dự án nộp phải được bắt đầu và hoàn thành trong thời gian diễn ra DumbHacks."
       },
       {
+        "short": "Tối đa 4 người/team",
         "lead": "Tối đa 4 người/team.",
         "text": "Đi mấy người cũng được, nhưng khuyến khích đủ 4 cho đông vui (và đỡ cực khi chạy deadline)!"
       },
@@ -347,12 +361,14 @@
         "text": "(Thời đại nào rồi mà còn cấm)."
       },
       {
+        "short": "Upload toàn bộ code đúng hạn, không là bị loại",
         "lead": "Toàn bộ code phải được upload",
         "text": "trước hạn chót và gắn link trên Devpost. Dự án demo chạy được nhưng không upload code sẽ bị loại. Tụi mình khuyến nghị dùng một repository GitHub public."
       },
       {
+        "short": "Ít nhất 70% code viết trong lúc hackathon",
         "lead": "Ít nhất 70%",
-        "text": "code phải tự viết trong lúc hackathon diễn ra. Tối đa 30% được mượn từ thư viện công khai."
+        "text": "code phải được viết trong lúc hackathon diễn ra, AI viết cũng tính. Tối đa 30% được mượn từ thư viện công khai."
       },
       {
         "lead": "Đừng phạm pháp, đừng làm hại ai là được.",

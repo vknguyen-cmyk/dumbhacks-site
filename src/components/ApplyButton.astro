@@ -52,6 +52,11 @@ const external = site.formUrl.startsWith('http');
   .apply--md:active, .apply--xl:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--black); }
   .apply--sm:hover { background: var(--blue); color: var(--black); }
 
+  /* small phones: the longest label must still fit on one line */
+  @media (max-width: 400px) {
+    .apply--xl { font-size: 1.1rem; padding-inline: 1em; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .apply, .apply svg { transition: none; }
   }
