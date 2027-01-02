@@ -26,9 +26,7 @@
       },
       {
         "label": "Where",
-        "value": "Le Dinh Building",
-        "detail": "Room 706, 7th floor · 11 Bis Nguyen Gia Thieu, Xuan Hoa Ward, Ho Chi Minh City",
-        "link": "Open map"
+        "value": "Ho Chi Minh City"
       },
       {
         "label": "Cost",
@@ -256,7 +254,7 @@
       },
       {
         "q": "Where is it?",
-        "a": "Room 706, 7th floor, Le Dinh Building, 11 Bis Nguyen Gia Thieu, Xuan Hoa Ward, Ho Chi Minh City."
+        "a": "Ho Chi Minh City."
       },
       {
         "q": "Can I stay overnight?",
