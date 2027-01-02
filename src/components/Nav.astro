@@ -12,8 +12,10 @@ const links = [
   { href: '#how', label: t.nav.how },
   { href: '#prizes', label: t.nav.prizes },
   { href: '#schedule', label: t.nav.schedule },
+  { href: '#organizers', label: t.nav.organizers },
   { href: '#rules', label: t.nav.rules },
   { href: '#faq', label: t.nav.faq },
+  { href: '#sponsors', label: t.nav.sponsors },
 ];
 ---
 <header class="nav">
@@ -33,7 +35,7 @@ const links = [
     </nav>
     <div class="nav__actions">
       <LangSwitch locale={locale} label={t.nav.switchLabel} />
-      <ApplyButton label={t.nav.apply} size="sm" />
+      <ApplyButton label={t.nav.apply} closedLabel={t.nav.applyClosed} size="sm" />
     </div>
   </div>
 </header>
@@ -76,7 +78,7 @@ const links = [
   }
   .nav__logo img { height: 24px; width: auto; }
   nav { margin-inline: auto; }
-  .nav__links { display: flex; gap: clamp(1rem, 1.6vw, 1.75rem); }
+  .nav__links { display: flex; gap: 1.2rem; white-space: nowrap; }
   .nav__links a {
     font-weight: 600;
     font-size: 0.95rem;
@@ -94,8 +96,10 @@ const links = [
 
   .nav__menu, .nav__lang { display: none; }
 
-  @media (max-width: 1080px) {
+  /* below this the Vietnamese links no longer fit on one line, so they move into the menu */
+  @media (max-width: 1199px) {
     .nav__inner { gap: 0.5rem; }
+    .nav__logo { padding-block: 14px; }
     .nav__logo img { height: 18px; }
     .nav__actions { gap: 0.5rem; margin-left: auto !important; }
     .nav__actions :global(.lang), .nav__actions :global(.apply) { height: 44px; }

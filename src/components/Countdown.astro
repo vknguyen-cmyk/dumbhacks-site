@@ -8,7 +8,7 @@ interface Props { t: Dict; }
 const { t } = Astro.props;
 const c = t.hero.countdown;
 ---
-<p class="closed">{t.hero.applicationsClosed}</p>
+{!site.applicationsOpen && <p class="closed">{t.hero.applicationsClosed}</p>}
 <p
   class="countdown"
   data-countdown={site.eventStart}
@@ -16,7 +16,7 @@ const c = t.hero.countdown;
   data-day={c.day}
   data-days={c.days}
   data-started={c.started}
-><span data-countdown-text>{c.label}</span> <span class="countdown__date">· {t.hero.eventStart}</span></p>
+><span data-countdown-text>{c.label}</span> <span class="countdown__date"><span class="countdown__sep">· </span>{t.hero.eventStart}</span></p>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((root) => {
@@ -41,8 +41,12 @@ const c = t.hero.countdown;
 </script>
 
 <style>
-  .closed { margin-top: 1.3rem; font-weight: 700; font-size: 1.15rem; }
+  .closed { margin-top: 1.3rem; font-weight: 700; font-size: 1.15rem; text-wrap: balance; }
   .countdown { margin-top: 0.4rem; font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums; }
   .countdown span { white-space: nowrap; }
-  @media (max-width: 700px) { .closed { font-size: 1rem; } .countdown { font-size: 0.86rem; } }
+  @media (max-width: 700px) { .closed { font-size: 1rem; } .countdown { font-size: 0.86rem; }
+    /* the date gets its own line, so no separator */
+    .countdown__date { display: block; }
+    .countdown__sep { display: none; }
+  }
 </style>

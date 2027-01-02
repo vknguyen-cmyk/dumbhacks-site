@@ -1,16 +1,19 @@
 {
   "meta": {
     "title": "DumbHacks: 24 hours of building stupid things no one needs",
-    "description": "DumbHacks is a free 24-hour hackathon in Ho Chi Minh City for building gloriously useless things. Any topic. Any idea. Apply now."
+    "description": "DumbHacks is a free 24-hour hackathon in Ho Chi Minh City for building gloriously useless things. Any topic. Any idea."
   },
   "nav": {
     "about": "About",
     "how": "How it works",
     "prizes": "Prizes",
     "schedule": "Schedule",
+    "organizers": "Organizers",
     "rules": "Rules",
     "faq": "FAQ",
+    "sponsors": "Sponsors",
     "apply": "Apply",
+    "applyClosed": "Closed",
     "menu": "Menu",
     "switchLabel": "Tiếng Việt",
     "skip": "Skip to content"
@@ -45,6 +48,7 @@
       "started": "DumbHacks has started!"
     },
     "apply": "Apply now",
+    "applyClosed": "Applications closed",
     "applicationsClosed": "Applications are closed: too many people wanted in!",
     "eventStart": "Jan 15, 9:00 AM",
     "sticker": "100% ridiculous",
@@ -329,10 +333,17 @@
         "links": []
       },
       {
-        "name": "Huu Phu Hoang",
+        "name": "Huu Phu Phung Hoang",
         "photo": "/organizers/huu-phu.jpg",
-        "photoAlt": "Huu Phu Hoang standing on a university campus",
+        "photoAlt": "Huu Phu Phung Hoang standing on a university campus",
         "bio": "Data Science student at the University of Science, VNU-HCM. Here to find out who can prove the saying: \"Walk a mile, gain a pile of wisdom. Vibecode a while, make the whole village smile.\"",
+        "links": []
+      },
+      {
+        "name": "Song May Nguyen",
+        "photo": "/organizers/song-may.jpg",
+        "photoAlt": "Song May Nguyen with a camera around their neck, in front of the Colosseum",
+        "bio": "Finance student at Western Sydney University Vietnam. If it's fun, it goes first :PP",
         "links": []
       }
     ]

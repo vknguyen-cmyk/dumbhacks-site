@@ -51,5 +51,8 @@ const { t } = Astro.props;
   .qa__icon::after { rotate: 90deg; }
   .qa[open] .qa__icon::after { rotate: 0deg; }
   .qa p { padding: 0 1.25rem 1.25rem; }
-  @media (max-width: 800px) { .faq { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) {
+    .faq { grid-template-columns: 1fr; }
+    .faq__more a { display: inline-block; padding-block: 0.5rem; }
+  }
 </style>

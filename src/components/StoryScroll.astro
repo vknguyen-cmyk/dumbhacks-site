@@ -22,7 +22,7 @@ const themes = ['black', 'white', 'yellow', 'blue'];
           <p class="story__text">{b.text}</p>
           {b.punch && <p class="story__punch display">{b.punch}</p>}
           {i === beats.length - 1 && (
-            <div class="story__cta"><ApplyButton label={t.story.cta} size="md" tone="yellow" /></div>
+            <div class="story__cta"><ApplyButton label={t.story.cta} closedLabel={t.hero.applyClosed} size="md" tone="yellow" /></div>
           )}
         </li>
       ))}

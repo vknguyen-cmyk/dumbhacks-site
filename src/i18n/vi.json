@@ -1,16 +1,19 @@
 {
   "meta": {
     "title": "DumbHacks: 24 giờ biến những ý tưởng vô tri thành siêu phẩm khó quên",
-    "description": "DumbHacks là hackathon miễn phí 24 giờ tại TP. Hồ Chí Minh để làm ra những thứ vô dụng một cách tuyệt vời. Chủ đề gì cũng được. Đăng ký ngay."
+    "description": "DumbHacks là hackathon miễn phí 24 giờ tại TP. Hồ Chí Minh để làm ra những thứ vô dụng một cách tuyệt vời. Chủ đề gì cũng được."
   },
   "nav": {
     "about": "Giới thiệu",
     "how": "Cách tham gia",
     "prizes": "Giải thưởng",
     "schedule": "Lịch trình",
+    "organizers": "Ban tổ chức",
     "rules": "Luật chơi",
     "faq": "Hỏi đáp",
+    "sponsors": "Nhà tài trợ",
     "apply": "Đăng ký",
+    "applyClosed": "Đã đóng",
     "menu": "Menu",
     "switchLabel": "English",
     "skip": "Đến nội dung chính"
@@ -45,6 +48,7 @@
       "started": "DumbHacks đã bắt đầu!"
     },
     "apply": "Đăng ký ngay",
+    "applyClosed": "Đã đóng đơn",
     "applicationsClosed": "Đã đóng đơn vì có quá nhiều bạn muốn tham gia!",
     "eventStart": "09:00 ngày 15/01",
     "sticker": "100% không giới hạn",
@@ -328,10 +332,17 @@
         "links": []
       },
       {
-        "name": "Hoàng Hữu Phú",
+        "name": "Phùng Hoàng Hữu Phú",
         "photo": "/organizers/huu-phu.jpg",
-        "photoAlt": "Hoàng Hữu Phú đứng trong khuôn viên trường",
+        "photoAlt": "Phùng Hoàng Hữu Phú đứng trong khuôn viên trường",
         "bio": "Sinh viên ngành Khoa học dữ liệu trường Khoa học tự nhiên. Vào đây để xem ai chứng minh được câu: \"Đi một ngày đàng, học một sàng khôn. Vibecode một tràng, cả làng đều vui.\"",
+        "links": []
+      },
+      {
+        "name": "Nguyễn Vũ Sông Mây",
+        "photo": "/organizers/song-may.jpg",
+        "photoAlt": "Nguyễn Vũ Sông Mây đeo máy ảnh, đứng trước Đấu trường La Mã",
+        "bio": "Sinh viên ngành Tài chính ở Western Sydney Việt Nam, cái gì vui vẻ thì mình ưu tiên :PP",
         "links": []
       }
     ]

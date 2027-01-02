@@ -21,7 +21,7 @@ const { t, locale } = Astro.props;
     </div>
     <div>
       <h3>{t.footer.follow}</h3>
-      <ul>{site.socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+      <ul>{site.socials.filter((s) => s.href !== '#').map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
     </div>
   </div>
   <div class="wrap footer__bottom">

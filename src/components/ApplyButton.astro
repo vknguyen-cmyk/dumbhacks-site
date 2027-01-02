@@ -3,23 +3,29 @@ import { site } from '../config';
 
 interface Props {
   label: string;
+  /** Shown instead of `label` while `applicationsOpen` is false in src/config.ts. */
+  closedLabel: string;
   size?: 'sm' | 'md' | 'xl';
   tone?: 'black' | 'yellow' | 'white';
   class?: string;
 }
-const { label, size = 'md', tone = 'black', class: extra = '' } = Astro.props;
+const { label, closedLabel, size = 'md', tone = 'black', class: extra = '' } = Astro.props;
 const external = site.formUrl.startsWith('http');
 ---
-<a
-  class:list={['apply', `apply--${size}`, `apply--${tone}`, extra]}
-  href={site.formUrl}
-  target={external ? '_blank' : undefined}
-  rel={external ? 'noopener' : undefined}
-  data-apply
->
-  <span>{label}</span>
-  <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
-</a>
+{site.applicationsOpen ? (
+  <a
+    class:list={['apply', `apply--${size}`, `apply--${tone}`, extra]}
+    href={site.formUrl}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener' : undefined}
+    data-apply
+  >
+    <span>{label}</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+  </a>
+) : (
+  <span class:list={['apply', `apply--${size}`, 'apply--closed', extra]}>{closedLabel}</span>
+)}
 
 <style>
   .apply {
@@ -51,6 +57,17 @@ const external = site.formUrl.startsWith('http');
   .apply--xl:hover { box-shadow: 11px 11px 0 var(--blue); }
   .apply--md:active, .apply--xl:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--black); }
   .apply--sm:hover { background: var(--blue); color: var(--black); }
+
+  /* applications closed: grey, flat and not clickable */
+  .apply.apply--closed {
+    background: var(--gray);
+    color: #555;
+    border-color: #555;
+    box-shadow: none;
+    transform: none;
+    animation: none !important;
+    cursor: not-allowed;
+  }
 
   /* small phones: the longest label must still fit on one line */
   @media (max-width: 400px) {
