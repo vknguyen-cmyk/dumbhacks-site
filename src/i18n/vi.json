@@ -40,14 +40,15 @@
       }
     ],
     "countdown": {
-      "label": "Hạn đăng ký",
-      "prefix": "Đóng đơn sau",
+      "label": "DumbHacks bắt đầu",
+      "prefix": "DumbHacks bắt đầu sau",
       "day": "ngày",
       "days": "ngày",
-      "closed": "Đã đóng cổng đăng ký."
+      "started": "DumbHacks đã bắt đầu!"
     },
     "apply": "Đăng ký ngay",
-    "deadline": "23:59 ngày 10/01",
+    "applicationsClosed": "Đã đóng đơn vì có quá nhiều bạn muốn tham gia!",
+    "eventStart": "09:00 ngày 15/01",
     "sticker": "100% không giới hạn",
     "sponsorTag": "Nhà tài trợ chính"
   },

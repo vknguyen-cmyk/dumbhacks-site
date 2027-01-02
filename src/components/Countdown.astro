@@ -1,25 +1,26 @@
 ---
-// One-line countdown to the application deadline (`deadline` in src/config.ts):
-// "Closes in 13 days 03:47:29 · Jan 10, 11:59 PM". Without JavaScript it is just the written date,
-// and once the deadline passes it becomes the "closed" message.
+// "Applications are closed" notice, then a one-line countdown to the event (`eventStart` in src/config.ts):
+// "DumbHacks starts in 13 days 03:47:29 · Jan 15, 9:00 AM". Without JavaScript it is just the written date,
+// and once the event starts it becomes the "started" message.
 import { site } from '../config';
 import type { Dict } from '../i18n/t';
 interface Props { t: Dict; }
 const { t } = Astro.props;
 const c = t.hero.countdown;
 ---
+<p class="closed">{t.hero.applicationsClosed}</p>
 <p
   class="countdown"
-  data-countdown={site.deadline}
+  data-countdown={site.eventStart}
   data-prefix={c.prefix}
   data-day={c.day}
   data-days={c.days}
-  data-closed={c.closed}
-><span data-countdown-text>{c.label}</span> <span class="countdown__date">· {t.hero.deadline}</span></p>
+  data-started={c.started}
+><span data-countdown-text>{c.label}</span> <span class="countdown__date">· {t.hero.eventStart}</span></p>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((root) => {
-    const { countdown, prefix, day, days, closed } = root.dataset;
+    const { countdown, prefix, day, days, started } = root.dataset;
     const end = new Date(countdown!).getTime();
     const text = root.querySelector<HTMLElement>('[data-countdown-text]')!;
     const two = (n: number) => String(n).padStart(2, '0');
@@ -27,7 +28,7 @@ const c = t.hero.countdown;
       const left = Math.floor((end - Date.now()) / 1000);
       if (left <= 0) {
         clearInterval(timer);
-        root.textContent = closed!;
+        root.textContent = started!;
         return;
       }
       const d = Math.floor(left / 86400);
@@ -40,7 +41,8 @@ const c = t.hero.countdown;
 </script>
 
 <style>
-  .countdown { margin-top: 1.3rem; font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .closed { margin-top: 1.3rem; font-weight: 700; font-size: 1.15rem; }
+  .countdown { margin-top: 0.4rem; font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums; }
   .countdown span { white-space: nowrap; }
-  @media (max-width: 700px) { .countdown { font-size: 0.86rem; } }
+  @media (max-width: 700px) { .closed { font-size: 1rem; } .countdown { font-size: 0.86rem; } }
 </style>

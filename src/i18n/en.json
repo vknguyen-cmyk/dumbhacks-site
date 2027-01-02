@@ -40,14 +40,15 @@
       }
     ],
     "countdown": {
-      "label": "Applications close",
-      "prefix": "Closes in",
+      "label": "DumbHacks starts",
+      "prefix": "DumbHacks starts in",
       "day": "day",
       "days": "days",
-      "closed": "Applications are closed."
+      "started": "DumbHacks has started!"
     },
     "apply": "Apply now",
-    "deadline": "Jan 10, 11:59 PM",
+    "applicationsClosed": "Applications are closed: too many people wanted in!",
+    "eventStart": "Jan 15, 9:00 AM",
     "sticker": "100% ridiculous",
     "sponsorTag": "Main sponsor"
   },

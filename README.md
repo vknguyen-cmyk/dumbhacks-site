@@ -24,7 +24,8 @@ Write root-relative paths with `withBase()` from `src/i18n/t.ts`, for example `s
 | What | File |
 | --- | --- |
 | **Registration form link** (every Apply button), email, social links | `src/config.ts` |
-| Application deadline (countdown) | `deadline` in `src/config.ts`, and the written date in `hero.deadline` in both JSON files |
+| Event start (countdown) | `eventStart` in `src/config.ts`, and the written date in `hero.eventStart` in both JSON files |
+| "Applications closed" message | `hero.applicationsClosed` in both JSON files |
 | All text, English | `src/i18n/en.json` |
 | All text, Vietnamese | `src/i18n/vi.json` |
 | Scroll story (the "Why DumbHacks?" part) | `story.beats` in both JSON files |
